@@ -1,6 +1,7 @@
--- Own plugin mr-scrpt/current_coder.nvim: open the current file, at the same
--- cursor, in a neighbouring window. Its setup() keys are switched off and
--- declared here instead, so the plugin loads on the first press.
+-- Own plugin mr-scrpt/current_coder.nvim: show the current file, at the same
+-- cursor and scroll, in a neighbouring window. One editor window -> a split
+-- opens on that side; two or more -> never a new one. Its setup() keys are
+-- switched off and declared here, so the plugin loads on the first press.
 return {
   {
     "mr-scrpt/current_coder.nvim",

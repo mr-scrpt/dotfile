@@ -122,4 +122,103 @@ function M.import_missing()
   next_task()
 end
 
+--- Re-import everything whose import path broke (file moved/renamed outside
+--- nvim, e.g. git mv or yazi): each import statement with "Cannot find module"
+--- (TS 2307) is removed, and once the server reports the names it imported
+--- as unresolved, vtsls's "add all missing imports" brings them back from
+--- their new location. Side-effect imports (`import "./x.css"`) and
+--- re-exports (`export ... from`) cannot be restored that way; they are
+--- left in place and listed.
+function M.fix_broken()
+  local buf = vim.api.nvim_get_current_buf()
+  local client = vim.lsp.get_clients({ bufnr = buf, name = "vtsls" })[1]
+  if not client then
+    vim.notify("vtsls is not attached to this buffer", vim.log.levels.WARN, { title = "Fix imports" })
+    return
+  end
+  local ok_parser = pcall(vim.treesitter.get_parser, buf)
+  if not ok_parser then
+    vim.notify("No treesitter parser for this buffer", vim.log.levels.WARN, { title = "Fix imports" })
+    return
+  end
+
+  local ranges, skipped, seen = {}, {}, {}
+  for _, d in ipairs(vim.diagnostic.get(buf)) do
+    if tonumber(d.code) == 2307 then
+      local node = vim.treesitter.get_node({ bufnr = buf, pos = { d.lnum, d.col } })
+      while node and node:type() ~= "import_statement" and node:type() ~= "export_statement" do
+        node = node:parent()
+      end
+      if node then
+        local sr, sc, er, ec = node:range()
+        local key = sr .. ":" .. sc
+        if not seen[key] then
+          seen[key] = true
+          local has_clause = false
+          for child in node:iter_children() do
+            if child:type() == "import_clause" then
+              has_clause = true
+            end
+          end
+          if node:type() == "import_statement" and has_clause then
+            ranges[#ranges + 1] = { sr, sc, er, ec }
+          else
+            skipped[#skipped + 1] = sr + 1
+          end
+        end
+      end
+    end
+  end
+  if #ranges == 0 then
+    local msg = #skipped > 0 and ("only side-effect imports/re-exports, lines " .. table.concat(skipped, ", "))
+      or "no broken import paths"
+    vim.notify(msg, vim.log.levels.INFO, { title = "Fix imports" })
+    return
+  end
+
+  -- bottom-up so earlier ranges stay valid; delete whole lines when the
+  -- statement owns them
+  table.sort(ranges, function(a, b)
+    return a[1] > b[1]
+  end)
+  for _, r in ipairs(ranges) do
+    local last = vim.api.nvim_buf_get_lines(buf, r[3], r[3] + 1, false)[1] or ""
+    local first = vim.api.nvim_buf_get_lines(buf, r[1], r[1] + 1, false)[1] or ""
+    if first:sub(1, r[2]):match("^%s*$") and last:sub(r[4] + 1):match("^%s*;?%s*$") then
+      vim.api.nvim_buf_set_lines(buf, r[1], r[3] + 1, false, {})
+    else
+      vim.api.nvim_buf_set_text(buf, r[1], r[2], r[3], r[4], {})
+    end
+  end
+
+  -- wait until the server has re-checked the buffer (its 2307 errors are
+  -- gone), then let it add every missing import in one go
+  local done = false
+  local function finish()
+    if done then
+      return
+    end
+    done = true
+    LazyVim.lsp.action["source.addMissingImports.ts"]()
+    local msg = ("%d import(s) re-added"):format(#ranges)
+    if #skipped > 0 then
+      msg = msg .. "; not restorable, lines " .. table.concat(skipped, ", ")
+    end
+    vim.notify(msg, vim.log.levels.INFO, { title = "Fix imports" })
+  end
+  vim.api.nvim_create_autocmd("DiagnosticChanged", {
+    buffer = buf,
+    callback = function()
+      for _, d in ipairs(vim.diagnostic.get(buf)) do
+        if tonumber(d.code) == 2307 and not vim.tbl_contains(skipped, d.lnum + 1) then
+          return -- not re-checked yet
+        end
+      end
+      vim.schedule(finish)
+      return true
+    end,
+  })
+  vim.defer_fn(finish, 5000)
+end
+
 return M

@@ -2,9 +2,12 @@
 -- (https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua),
 -- so a key set here wins over a default with the same lhs.
 -- Plugin keys belong in that plugin's spec (`keys`), LSP keys in
--- nvim-lspconfig `opts.servers["*"|<name>].keys`. Use vim.keymap.set, never
--- LazyVim.safe_keymap_set (it silently skips keys a plugin spec manages).
+-- lua/plugins/lsp.lua. Use vim.keymap.set, never LazyVim.safe_keymap_set
+-- (it silently skips keys a plugin spec manages).
 local map = vim.keymap.set
+
+-- save every modified buffer (LazyVim: current file only)
+map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>wa<cr><esc>", { desc = "Save All Files" })
 
 map("n", "<leader><C-s>", function()
   require("mrscrpt.path").copy()
@@ -20,16 +23,43 @@ map("x", "gy", function()
   vim.api.nvim_feedkeys("gc", "m", false) -- built-in comment operator
 end, { desc = "Yank and Comment" })
 
--- explicit system clipboard. Locally y already goes there (clipboard=unnamedplus);
--- over SSH LazyVim leaves clipboard empty and these go out via OSC 52
+-- system clipboard only through these keys; y/d/x/p use vim's registers
+-- (plugin/clipboard.lua). Normal <leader>xx stays Trouble's diagnostics list.
 map({ "n", "x" }, "<leader>y", '"+y', { desc = "Yank to System Clipboard" })
 map("n", "<leader>Y", '"+Y', { desc = "Yank Line to System Clipboard" })
+map("x", "<leader>xx", '"+d', { desc = "Cut to System Clipboard" })
+map("n", "<leader>XX", '"+dd', { desc = "Cut Line to System Clipboard" })
+map("x", "<leader>XX", '"+D', { desc = "Cut Lines to System Clipboard" })
+
+-- next/previous diagnostic with its full text under the line
+map("n", "<leader>l", function()
+  require("mrscrpt.diagnostics").jump(1)
+end, { desc = "Next Diagnostic (inline)" })
+map("n", "<leader>h", function()
+  require("mrscrpt.diagnostics").jump(-1)
+end, { desc = "Prev Diagnostic (inline)" })
 
 -- quickfix walk that centres the screen (LazyVim's ]q/[q also walk Trouble)
 map("n", "<leader>j", "<cmd>cnext<cr>zz", { desc = "Next Quickfix (center)" })
 map("n", "<leader>k", "<cmd>cprev<cr>zz", { desc = "Prev Quickfix (center)" })
 map("n", "<leader>qf", "<cmd>cclose<cr>", { desc = "Close Quickfix" })
 map("n", "<leader>qb", "<cmd>quit<cr>", { desc = "Quit Window" })
+
+-- swap places with the window on the left/right; the cursor goes along
+local function swap(dir)
+  local target = vim.fn.winnr(dir)
+  if target == vim.fn.winnr() then
+    return
+  end
+  vim.cmd(target .. "wincmd x") -- exchange; the cursor stays at the old place
+  vim.cmd(target .. "wincmd w") -- follow the buffer to its new place
+end
+map("n", "<leader>wh", function()
+  swap("h")
+end, { desc = "Swap With Left Window" })
+map("n", "<leader>wl", function()
+  swap("l")
+end, { desc = "Swap With Right Window" })
 
 -- move the window to the far left/right (same as <leader>wH / <leader>wL)
 map("n", "<leader>mh", "<C-w>H", { desc = "Move Window Far Left" })
