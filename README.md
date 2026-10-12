@@ -40,12 +40,13 @@ falls back to the shared-directory rules.
     sed -i 's/^-- omarchy_default_bindings = false/omarchy_default_bindings = false/' ~/.config/hypr/hyprland.lua
     herdr integration install claude && herdr integration install hermes
     ya pkg install
+    xdg-mime default imv-dir.desktop $(sed -n 's/^MimeType=//p' /usr/share/applications/imv-dir.desktop | tr ';' ' ')
 
 The `sed` line switches Omarchy's stock keybindings off with its own flag: the
 whole keymap lives in `hypr/.config/hypr/bindings.lua` (see `hypr/README.md`).
 `hyprland.lua` itself is not stored here because Omarchy migrations rewrite it.
 
-The last two lines are steps, not packages. `ya pkg install` fetches the yazi
+The herdr and `ya` lines are steps, not packages. `ya pkg install` fetches the yazi
 plugins pinned in `yazi/.config/yazi/package.toml` (the plugin code itself is
 gitignored). herdr generates its integrations
 (a SessionStart hook in `~/.claude`, a plugin in `~/.hermes/plugins`, one entry
@@ -54,6 +55,12 @@ them on every herdr update, so they are never stored here. They let herdr
 reopen each pane's claude/hermes conversation after a reboot
 (`[session] resume_agents_on_restore`, on by default); check with
 `herdr integration status`.
+
+The `xdg-mime` line makes images open through `imv-dir` (shipped with imv):
+double-clicking one photo loads the whole folder, so ←/→ flip through it.
+Stock Omarchy maps images to plain `imv`, which shows only the file clicked.
+The MIME list is read from imv-dir's own desktop file. `~/.config/mimeapps.list`
+is not stowed — Omarchy and `xdg-settings` write the browser defaults there.
 
 Shared-directory packages must be stowed with `--no-folding` if their whole
 subtree happens to be new, otherwise stow folds them into a directory symlink
