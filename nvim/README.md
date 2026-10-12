@@ -6,8 +6,13 @@ write into that directory, so only our own files live here, linked one by one.
 
 | file | what |
 |------|------|
-| `lua/config/keymaps.lua` | global keys (replaces the stock 3-line stub): `<leader><C-s>` copy a path of the current file |
+| `lua/config/keymaps.lua` | global keys (replaces the stock 3-line stub): `<leader><C-s>` copy a path of the current file; `Alt+H`/`Alt+L` older/newer change; visual `gy` yank + comment; `<leader>y`/`<leader>Y` yank to system clipboard (matters over SSH); `<leader>j`/`<leader>k` quickfix next/prev centred, `<leader>qf` close quickfix, `<leader>qb` quit window; `<leader>mh`/`<leader>ml` move window far left/right; `<leader>cy`/`<leader>cY` copy line/buffer diagnostics |
 | `lua/mrscrpt/path.lua` | the copy-path picker: absolute / project / cwd / home / name / name without ext / ext; project root = LazyVim's root (same as `<leader>ff`) |
+| `lua/mrscrpt/diagnostics.lua` | copy diagnostics as `[ERROR] Line N: message (source)` |
+| `lua/mrscrpt/imports.lua` | `<leader>ci`: import each unresolved name one by one, picker when several modules export it (local paths first) |
+| `lua/plugins/lsp.lua` | LSP keys: `<leader>ck` hover (all servers); vtsls: `<leader>cu` remove unused, `<leader>cI` add all missing imports, `<leader>ci` import with choice |
+| `lua/plugins/flash.lua` | treesitter incremental selection on `Ctrl+N` (`Ctrl+N` grows, `Backspace` shrinks) instead of LazyVim's `Ctrl+Space`, which is the layout toggle |
+| `lua/plugins/current-coder.lua` | own plugin mr-scrpt/current_coder.nvim: `<leader>oo`/`oh`/`ol` open the current file at the same line in the next/left/right window |
 | `lua/plugins/neo-tree.lua` | explorer as a float: `<leader>e` float, `<leader>E` right panel; in tree `Y` copy-path picker, `l` focus preview, `P` float preview, `o` system open, `R` grug-far in dir, `b` buffers float; size/date/type columns appear as the window widens |
 | `lua/plugins/neo-tree-fav.lua` | own plugin mr-scrpt/neo-tree-fav: `F` in tree toggles a favorite (⭐), `<leader>F` favorites float, Favorites tab in the source bar; lists per project in `~/.local/state/nvim/neo-tree-fav/` |
 | `lua/plugins/markdown.lua` | render-markdown.nvim: rendered headings/tables/code in the buffer, `<leader>um` toggle |
@@ -34,6 +39,12 @@ LSP navigation is LazyVim's own (`gd` definition, `gr` references, `gI`, `gy`, `
 Enabled through `:LazyExtras`, stored in the stock `lazyvim.json` (not in the
 repo): `editor.neo-tree`, `lang.typescript` (vtsls), `linting.eslint`,
 `formatting.prettier`. Mason installs their servers on the next start.
+
+TypeScript server: LazyVim 16 offers vtsls (default) or `tsc` (TypeScript 7's
+native `tsc --lsp`, renamed from tsgo in 16.0.1). vtsls stays: `tsc --lsp`
+exists only from TS 7, while most projects here pin TS 5.x; vtsls serves both,
+and LazyVim's TS keys (`gD` source definition, `gR` file references, `<leader>cM`,
+`<leader>cD`) are defined for vtsls only.
 
 ## Install / restore
 
