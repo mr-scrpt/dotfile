@@ -35,6 +35,12 @@ return {
           end,
           desc = "Search/Replace in Dir (grug-far)",
         },
+        ["Y"] = {
+          function(state)
+            require("mrscrpt.path").copy(state.tree:get_node():get_id())
+          end,
+          desc = "Copy Path (choose form)",
+        },
         ["b"] = {
           function()
             require("neo-tree.command").execute({ source = "buffers", position = "float", action = "focus" })
