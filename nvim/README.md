@@ -9,7 +9,8 @@ write into that directory, so only our own files live here, linked one by one.
 | `lua/config/keymaps.lua` | global keys (replaces the stock 3-line stub), see "Keys" below |
 | `lua/mrscrpt/path.lua` | the copy-path picker: absolute / project / cwd / home / name / name without ext / ext; project root = LazyVim's root (same as `<leader>ff`) |
 | `lua/mrscrpt/diagnostics.lua` | copy diagnostics as `[ERROR] Line N: message (source)`; jump to a diagnostic and show it as virtual lines until the cursor leaves the line (`:h diagnostic-on-jump-example`) |
-| `lua/mrscrpt/imports.lua` | `<leader>ci` import each unresolved name, picker when several modules export it (local first); `<leader>cp` re-import what a move outside nvim broke |
+| `lua/mrscrpt/imports.lua` | `<leader>ci` import each unresolved name, picker when several modules export it (local first); `<leader>cf` re-import what a move outside nvim broke |
+| `lua/mrscrpt/comments.lua` | `<leader>cc` remove all comments (treesitter); keeps shebang and tool directives (`@ts-*`, `eslint-disable`, `prettier-ignore`, `/// <reference>`); one undo step |
 | `lua/plugins/lsp.lua` | LSP keys, appended in an `opts` function (see "Where keys go") |
 | `lua/plugins/flash.lua` | treesitter incremental selection on `Ctrl+N` (`Ctrl+N` grows, `Backspace` shrinks) instead of LazyVim's `Ctrl+Space`, which is the layout toggle |
 | `lua/plugins/current-coder.lua` | own plugin mr-scrpt/current_coder.nvim: `<leader>oo`/`oh`/`ol` show the current file at the same line in the next/left/right window; with one editor window a split opens, never a third |
@@ -31,9 +32,12 @@ write into that directory, so only our own files live here, linked one by one.
   cut line(s); paste from it with `"+p`. Normal `<leader>xx` stays Trouble's list.
 - `K` error under the cursor in a float (`<leader>ck` hover); `<leader>l` / `<leader>h`
   next/prev diagnostic with its text under the line (the Lazy UI is `:Lazy` only);
+  `<leader>uv` all diagnostics as lines under the code (toggle);
   `<leader>cy` / `<leader>cY` copy line/buffer diagnostics.
+- `<leader>cp` format (LazyVim's `<leader>cf`), `<leader>cc` remove all comments
+  (LazyVim's codelens run is switched off; codelens display is off anyway).
 - TypeScript (vtsls): `<leader>ci` import with choice, `<leader>cI` import all missing,
-  `<leader>cu` remove unused, `<leader>cp` fix broken import paths.
+  `<leader>cu` remove unused, `<leader>cf` fix broken import paths.
 - `Alt+H` / `Alt+L` older/newer change; visual `gy` yank + comment;
   `<leader>j` / `<leader>k` quickfix next/prev centred, `<leader>qf` close quickfix,
   `<leader>qb` quit window.

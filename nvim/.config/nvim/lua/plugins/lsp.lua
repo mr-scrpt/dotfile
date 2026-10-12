@@ -27,6 +27,9 @@ return {
         desc = "Line Diagnostics (float)",
       },
       { "<leader>ck", vim.lsp.buf.hover, desc = "Hover", has = "hover" },
+      -- <leader>cc is "remove all comments" (config/keymaps.lua); LazyVim's
+      -- codelens run would shadow it in LSP buffers (codelens display is off)
+      { "<leader>cc", false, mode = { "n", "x" } },
     })
     add(opts, "vtsls", {
       -- next to LazyVim's <leader>co organize / <leader>cM add missing imports
@@ -40,7 +43,7 @@ return {
         desc = "Import Missing (ask module)",
       },
       {
-        "<leader>cp",
+        "<leader>cf",
         function()
           require("mrscrpt.imports").fix_broken()
         end,

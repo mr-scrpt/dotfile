@@ -9,6 +9,37 @@ local map = vim.keymap.set
 -- save every modified buffer (LazyVim: current file only)
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>wa<cr><esc>", { desc = "Save All Files" })
 
+-- format moves from <leader>cf (now "fix broken imports" in TS buffers,
+-- lua/plugins/lsp.lua) to <leader>cp
+pcall(vim.keymap.del, { "n", "x" }, "<leader>cf")
+map({ "n", "x" }, "<leader>cp", function()
+  LazyVim.format({ force = true })
+end, { desc = "Format" })
+
+map("n", "<leader>cc", function()
+  require("mrscrpt.comments").remove_all()
+end, { desc = "Remove All Comments" })
+
+-- all diagnostics as lines under the code (virtual text off while on)
+local saved_virtual_text
+Snacks.toggle
+  .new({
+    id = "diagnostic_virtual_lines",
+    name = "Diagnostic Lines",
+    get = function()
+      return vim.diagnostic.config().virtual_lines and true or false
+    end,
+    set = function(state)
+      if state then
+        saved_virtual_text = vim.diagnostic.config().virtual_text
+        vim.diagnostic.config({ virtual_lines = true, virtual_text = false })
+      else
+        vim.diagnostic.config({ virtual_lines = false, virtual_text = saved_virtual_text or true })
+      end
+    end,
+  })
+  :map("<leader>uv")
+
 map("n", "<leader><C-s>", function()
   require("mrscrpt.path").copy()
 end, { desc = "Copy File Path" })
