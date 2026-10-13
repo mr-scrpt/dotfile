@@ -40,6 +40,7 @@ falls back to the shared-directory rules.
     sed -i 's/^-- omarchy_default_bindings = false/omarchy_default_bindings = false/' ~/.config/hypr/hyprland.lua
     herdr integration install claude && herdr integration install hermes
     ya pkg install
+    omarchy-windows-boot setup   # sudoers rule: BootNext → Windows without a password
     xdg-mime default imv-dir.desktop $(sed -n 's/^MimeType=//p' /usr/share/applications/imv-dir.desktop | tr ';' ' ')
 
 The `sed` line switches Omarchy's stock keybindings off with its own flag: the
@@ -76,7 +77,7 @@ and the system's own files would land in the repo.
 | git     | shared | ~/.config/git/config              | user name / email                                                 |
 | starship| shared | ~/.config/starship.toml           | symlink into the active theme's rendered starship.toml (see omarchy/themed) |
 | omarchy | shared | ~/.config/omarchy/                | shell.json (idle, local-llm widget), bar/modules/local-llm.qml, defaults/agent, themed/starship.toml.tpl |
-| bin     | shared | ~/.local/bin/                     | hermes-local*, llama-local*, llama-probe, llama-speed, omarchy-big-monitor, omarchy-ua-layout (UA layout on demand: menu Trigger → Toggle → Ukrainian Layout, `omarchy menu summon ua`; flag in XDG_RUNTIME_DIR read by hypr/input.lua, resets on reboot) |
+| bin     | shared | ~/.local/bin/                     | hermes-local*, llama-local*, llama-probe, llama-speed, omarchy-big-monitor, omarchy-ua-layout (UA layout on demand: menu Trigger → Toggle → Ukrainian Layout, `omarchy menu summon ua`; flag in XDG_RUNTIME_DIR read by hypr/input.lua, resets on reboot)), omarchy-windows-boot (menu System → Reboot to Windows, `omarchy menu summon windows`: one-shot UEFI BootNext to Windows Boot Manager, next boot is Limine again; passwordless via a sudoers rule from `omarchy-windows-boot setup`) |
 | systemd | shared | ~/.config/systemd/user/           | llama-local.service (llama.cpp server for Hermes)                 |
 | herdr   | shared | ~/.config/herdr/                  | config.toml (prefix ctrl+a) + devspace plugin (dotfile/config/work workspaces, fzf dev picker) |
 | hass    | ours | ~/.config/hass/                     | Home Assistant CLI config                                         |

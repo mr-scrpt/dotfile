@@ -10,6 +10,11 @@
   "trigger.hardware.lianli.profile-white": {"icon":"","label":"Profile White", "action":"~/.config/lianli/scripts/rgb_profile.sh white", "checked":"[ \"$(cat ~/.config/lianli/current_rgb_profile 2>/dev/null)\" = white ]"},
   "trigger.hardware.lianli.reset":     {"icon":"󰑓","label":"Reset",     "action":"gtk-launch lianli-reset","description":"Restart daemon, re-apply RGB, reboot pump LCD"},
 
+  // One-shot reboot into Windows (UEFI BootNext; next boot is Limine again):
+  // Go -> System -> Reboot to Windows  (or: omarchy menu summon windows).
+  // See ~/.local/bin/omarchy-windows-boot.
+  "system.windows": {"icon":"󰍲","label":"Reboot to Windows","aliases":["windows","win"],"description":"Boot Windows once, then back to Omarchy","when":"~/.local/bin/omarchy-windows-boot available","action":"~/.local/bin/omarchy-windows-boot reboot"},
+
   // Ukrainian keyboard layout on demand: Go -> Trigger -> Toggle -> Ukrainian Layout
   // (or: omarchy menu summon ua). Resets on reboot; see ~/.local/bin/omarchy-ua-layout.
   "trigger.toggle.ukrainian-layout": {"icon":"󰌌","label":"Ukrainian Layout","aliases":["ua","ukrainian","layout"],"description":"Add UA to Ctrl+Space, or remove it","action":"~/.local/bin/omarchy-ua-layout toggle","checked":"~/.local/bin/omarchy-ua-layout status"},

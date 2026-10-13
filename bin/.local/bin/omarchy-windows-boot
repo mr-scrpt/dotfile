@@ -1,0 +1,75 @@
+#!/bin/bash
+
+# Reboot into Windows once, then come back to Limine/Omarchy on the next boot.
+# Sets the UEFI BootNext variable to the "Windows Boot Manager" firmware entry
+# (looked up by name, so a renumbered entry still works) and hands over to the
+# stock omarchy-system-reboot. Menu: System → Reboot to Windows.
+#
+# Writing BootNext needs root. `setup` installs a sudoers rule that allows only
+# `efibootmgr -q --bootnext <windows entry>` / `--delete-bootnext` without a password;
+# without it every run falls back to a polkit (pkexec) password prompt.
+#
+# Usage: omarchy-windows-boot [reboot|arm|cancel|available|setup]  (default: reboot)
+#   reboot     arm BootNext and reboot
+#   arm        only set BootNext (the next reboot of any kind goes to Windows)
+#   cancel     clear BootNext
+#   available  exit 0 when a Windows Boot Manager entry exists (menu "when")
+#   setup      install the passwordless sudoers rule (asks for the password once)
+
+EFIBOOTMGR=/usr/bin/efibootmgr
+LABEL="Windows Boot Manager"
+SUDOERS=/etc/sudoers.d/omarchy-windows-boot
+
+notify() {
+  omarchy notification send -g 󰍲 "$1" "$2" >/dev/null 2>&1 || true
+}
+
+# Boot#### number of the Windows entry (empty when absent).
+entry() {
+  "$EFIBOOTMGR" 2>/dev/null | sed -nE "s/^Boot([0-9A-F]{4})\*?[[:space:]]+$LABEL([[:space:]].*)?$/\1/p" | head -n1
+}
+
+# Run efibootmgr as root: passwordless sudo rule first, polkit prompt otherwise.
+efi_root() {
+  sudo -n "$EFIBOOTMGR" -q "$@" 2>/dev/null || pkexec "$EFIBOOTMGR" -q "$@"
+}
+
+arm() {
+  local num
+  num=$(entry)
+  if [[ -z $num ]]; then
+    notify "Windows не найден" "В UEFI нет записи «$LABEL»"
+    return 1
+  fi
+  efi_root --bootnext "$num" || { notify "Не удалось выбрать Windows" "BootNext не записан"; return 1; }
+  # Trust the firmware, not the exit code.
+  [[ $("$EFIBOOTMGR" | sed -nE 's/^BootNext: ([0-9A-F]{4}).*/\1/p') == "$num" ]]
+}
+
+setup() {
+  local num tmp
+  num=$(entry)
+  [[ -n $num ]] || { echo "No '$LABEL' entry in UEFI" >&2; return 1; }
+  tmp=$(mktemp)
+  # Pinned to the Windows entry number, so the rule cannot point BootNext at
+  # USB/network boot. If firmware renumbers it, the script falls back to pkexec;
+  # rerun setup to refresh the rule.
+  cat >"$tmp" <<EOF
+# Installed by omarchy-windows-boot setup: one-shot "boot Windows next" without a password.
+$USER ALL=(root) NOPASSWD: $EFIBOOTMGR ^-q (--bootnext $num|--delete-bootnext)\$
+EOF
+  visudo -cqf "$tmp" || { rm -f "$tmp"; echo "sudoers rule failed validation" >&2; return 1; }
+  pkexec install -o root -g root -m 0440 "$tmp" "$SUDOERS"
+  local rc=$?
+  rm -f "$tmp"
+  return $rc
+}
+
+case "${1:-reboot}" in
+  reboot) arm && exec omarchy-system-reboot ;;
+  arm) arm ;;
+  cancel) efi_root --delete-bootnext ;;
+  available) [[ -n $(entry) ]] ;;
+  setup) setup ;;
+  *) echo "Usage: omarchy-windows-boot [reboot|arm|cancel|available|setup]" >&2; exit 1 ;;
+esac
