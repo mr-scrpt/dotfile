@@ -21,6 +21,7 @@ write into that directory, so only our own files live here, linked one by one.
 | `lua/plugins/markdown.lua` | render-markdown.nvim: rendered headings/tables/code in the buffer, `<leader>um` toggle |
 | `plugin/clipboard.lua` | `y`/`d`/`x`/`p` use vim's registers only; the system clipboard is reached on purpose (keys below, mouse selection) |
 | `plugin/mouse-copy.lua` | releasing a mouse selection (drag, double/triple click) copies it to the clipboard, like herdr/Ghostty (`clipboard=autoselect` is unimplemented, neovim#2325; mapping from `:h faq`) |
+| `plugin/numbers.lua` | relative line numbers (Omarchy's `options.lua` turns LazyVim's default off); `<leader>uL` toggles |
 | `plugin/spell.lua` | `spelllang = en,ru` (LazyVim spell-checks markdown in English only) |
 
 ## Keys (ours, on top of LazyVim)
