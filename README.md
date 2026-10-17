@@ -37,6 +37,7 @@ falls back to the shared-directory rules.
     stow -t ~ hypr ghostty fish starship git omarchy bin systemd herdr hass proxmox ssh hermes pypr yazi
     rm ~/.config/nvim/lua/config/keymaps.lua && stow --no-folding -t ~ nvim   # + extras line in nvim/README.md
     sudo stow -t / system
+    yay -S herdr-bin   # replaces Omarchy's herdr, see below
     sed -i 's/^-- omarchy_default_bindings = false/omarchy_default_bindings = false/' ~/.config/hypr/hyprland.lua
     herdr integration install claude && herdr integration install hermes
     ya pkg install
@@ -56,6 +57,15 @@ them on every herdr update, so they are never stored here. They let herdr
 reopen each pane's claude/hermes conversation after a reboot
 (`[session] resume_agents_on_restore`, on by default); check with
 `herdr integration status`.
+
+herdr comes from the AUR (`herdr-bin`, upstream's release binary) instead of
+Omarchy's `[omarchy]` package: Omarchy bumps herdr by hand and was at 0.9.1 on
+every channel, while nvim restore needs 0.9.2+ (programs report their own resume
+command). `herdr-bin` provides and conflicts with `herdr`, so Omarchy's
+`pkg add herdr` checks see it as installed, and `omarchy update` keeps it current
+through its AUR step (`yay -Sua`). To go back once Omarchy catches up:
+`sudo pacman -S omarchy/herdr`. After any herdr update, re-run the integration
+line above (`herdr integration status` shows "outdated").
 
 The `xdg-mime` line makes images open through `imv-dir` (shipped with imv):
 double-clicking one photo loads the whole folder, so ←/→ flip through it.

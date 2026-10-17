@@ -6,6 +6,12 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 source ./lib.sh
 
+# One sync at a time: on server start herdr (0.9+) fires the startup hook and
+# workspace.focused together; two parallel runs both see a tab as missing and
+# create it twice.
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/herdr-devspace-sync.lock"
+flock 9
+
 target="${1:-all}"
 
 # Событие workspace.focused: синхронизируем только тот workspace, куда пришли.
