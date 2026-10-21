@@ -17,6 +17,11 @@ end
 return {
   "neovim/nvim-lspconfig",
   opts = function(_, opts)
+    -- Inlay hints (grey type text after arguments/variables) are off by default:
+    -- they eat line width. LazyVim's <leader>uh toggles them in the current buffer.
+    opts.inlay_hints = opts.inlay_hints or {}
+    opts.inlay_hints.enabled = false
+
     add(opts, "*", {
       -- K shows the error under the cursor (as before); hover moves to <leader>ck
       {

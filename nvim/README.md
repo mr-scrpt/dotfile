@@ -11,7 +11,7 @@ write into that directory, so only our own files live here, linked one by one.
 | `lua/mrscrpt/diagnostics.lua` | copy diagnostics as `[ERROR] Line N: message (source)`; jump to a diagnostic and show it as virtual lines until the cursor leaves the line (`:h diagnostic-on-jump-example`) |
 | `lua/mrscrpt/imports.lua` | `<leader>ci` import each unresolved name, picker when several modules export it (local first); `<leader>cf` re-import what a move outside nvim broke |
 | `lua/mrscrpt/comments.lua` | `<leader>cc` remove all comments (treesitter); keeps shebang and tool directives (`@ts-*`, `eslint-disable`, `prettier-ignore`, `/// <reference>`); one undo step |
-| `lua/plugins/lsp.lua` | LSP keys, appended in an `opts` function (see "Where keys go") |
+| `lua/plugins/lsp.lua` | LSP keys, appended in an `opts` function (see "Where keys go"); inlay hints off by default |
 | `lua/plugins/flash.lua` | treesitter incremental selection on `Ctrl+N` (`Ctrl+N` grows, `Backspace` shrinks) instead of LazyVim's `Ctrl+Space`, which is the layout toggle |
 | `lua/plugins/current-coder.lua` | own plugin mr-scrpt/current_coder.nvim: `<leader>oo`/`oh`/`ol` show the current file at the same line in the next/left/right window; with one editor window a split opens, never a third |
 | `lua/plugins/chronovimus.lua` | own plugin mr-scrpt/chronovimus: `H`/`L` back/forward through files visited in this window (instead of LazyVim's cycling through open buffers), `<leader>bl` that history in a picker |
@@ -36,6 +36,8 @@ write into that directory, so only our own files live here, linked one by one.
   next/prev diagnostic with its text under the line (the Lazy UI is `:Lazy` only);
   `<leader>uv` all diagnostics as lines under the code (toggle);
   `<leader>cy` / `<leader>cY` copy line/buffer diagnostics.
+- Inlay hints (grey types after arguments) are off by default; `<leader>uh` (LazyVim)
+  toggles them in the current buffer.
 - `<leader>cp` format (LazyVim's `<leader>cf`), `<leader>cc` remove all comments
   (LazyVim's codelens run is switched off; codelens display is off anyway).
 - TypeScript (vtsls): `<leader>ci` import with choice, `<leader>cI` import all missing,
