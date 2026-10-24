@@ -54,8 +54,10 @@
           "kind": {
             "type": "radial_gauge",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_temp"
+              "type": "hwmon",
+              "name": "k10temp",
+              "label": "temp1",
+              "device_path": "0000:00:18.3"
             },
             "value_min": 0.0,
             "value_max": 100.0,
@@ -118,7 +120,7 @@
           "height": 410.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -126,8 +128,10 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_temp"
+              "type": "hwmon",
+              "name": "k10temp",
+              "label": "temp1",
+              "device_path": "0000:00:18.3"
             },
             "format": "{:.0}",
             "unit": "°C",
@@ -163,7 +167,7 @@
           "height": 90.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         }
       ],
@@ -224,8 +228,7 @@
           "kind": {
             "type": "radial_gauge",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_load"
+              "type": "cpu_usage"
             },
             "value_min": 0.0,
             "value_max": 100.0,
@@ -288,7 +291,7 @@
           "height": 410.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -296,8 +299,7 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_load"
+              "type": "cpu_usage"
             },
             "format": "{:.0}",
             "unit": "%",
@@ -333,7 +335,7 @@
           "height": 90.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         }
       ],
@@ -394,8 +396,7 @@
           "kind": {
             "type": "radial_gauge",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/mem_pct"
+              "type": "mem_usage"
             },
             "value_min": 0.0,
             "value_max": 100.0,
@@ -458,7 +459,7 @@
           "height": 410.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -466,8 +467,7 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/mem_pct"
+              "type": "mem_usage"
             },
             "format": "{:.0}",
             "unit": "%",
@@ -503,7 +503,7 @@
           "height": 90.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         }
       ],
@@ -564,8 +564,8 @@
           "kind": {
             "type": "radial_gauge",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/net_rate_mb"
+              "type": "network_rx",
+              "iface": "wlp7s0"
             },
             "value_min": 0.0,
             "value_max": 1000.0,
@@ -628,7 +628,7 @@
           "height": 410.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -636,11 +636,11 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/net_rate"
+              "type": "network_rx",
+              "iface": "wlp7s0"
             },
-            "format": "{:.0}",
-            "unit": "KB/s",
+            "format": "{:.1}",
+            "unit": "MB/s",
             "font": {
               "path": null
             },
@@ -653,7 +653,7 @@
             ],
             "align": "center",
             "value_min": 0.0,
-            "value_max": 2048.0,
+            "value_max": 2.0,
             "ranges": [
               {
                 "max": 50.0,
@@ -682,7 +682,7 @@
           "height": 90.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -690,8 +690,8 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/net_rate_mb"
+              "type": "network_rx",
+              "iface": "wlp7s0"
             },
             "format": "{:.0}",
             "unit": "MB/s",
@@ -736,7 +736,7 @@
           "height": 90.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         }
       ],
@@ -861,7 +861,7 @@
           "height": 410.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 1000,
           "fps": null
         },
         {
@@ -915,7 +915,7 @@
           "height": 80.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 1000,
           "fps": null
         },
         {
@@ -969,7 +969,7 @@
           "height": 80.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 1000,
           "fps": null
         },
         {
@@ -1023,7 +1023,7 @@
           "height": 50.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 1000,
           "fps": null
         },
         {
@@ -1077,7 +1077,7 @@
           "height": 50.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 1000,
           "fps": null
         }
       ],
