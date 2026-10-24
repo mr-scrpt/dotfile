@@ -17,7 +17,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:74bac02145160f66",
+   "serial": "hid:1cbe:0005:6-9.7.3",
    "smooth_edges": null,
    "template_id": "user-net-usage",
    "type": "custom",
@@ -40,7 +40,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:c47bf810781e0ea6",
+   "serial": "hid:1cbe:0005:6-12.3.3",
    "smooth_edges": null,
    "template_id": "user-cpu-temp",
    "type": "custom",
@@ -63,7 +63,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:d4996409151f15e6",
+   "serial": "hid:1cbe:0005:6-9.7.2",
    "smooth_edges": null,
    "template_id": "user-ping",
    "type": "custom",
@@ -86,7 +86,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:fb81fbb9531f0e66",
+   "serial": "hid:1cbe:0005:6-12.3.1",
    "smooth_edges": null,
    "template_id": "user-ram-usage",
    "type": "custom",
@@ -109,7 +109,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:8589903a841e1264",
+   "serial": "hid:1cbe:0005:6-12.3.2",
    "smooth_edges": null,
    "template_id": "user-cpu-usage",
    "type": "custom",
@@ -132,7 +132,7 @@
    "sensor_source_2": {
     "type": "mem_usage"
    },
-   "serial": "hid:382a0bafa4860706",
+   "serial": "hid:1cbe:a088:6-9.3.2",
    "smooth_edges": null,
    "template_id": "user-8inch-88003",
    "type": "custom",
