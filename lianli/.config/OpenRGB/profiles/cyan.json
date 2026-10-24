@@ -1,0 +1,2514 @@
+{
+    "controllers": [
+        {
+            "active_mode": 2,
+            "colors": [
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720
+            ],
+            "configuration": null,
+            "description": "ENE SMBus Device",
+            "display_name": "",
+            "flags": 2,
+            "leds": [
+                {
+                    "name": "DRAM LED 1"
+                },
+                {
+                    "name": "DRAM LED 2"
+                },
+                {
+                    "name": "DRAM LED 3"
+                },
+                {
+                    "name": "DRAM LED 4"
+                },
+                {
+                    "name": "DRAM LED 5"
+                },
+                {
+                    "name": "DRAM LED 6"
+                },
+                {
+                    "name": "DRAM LED 7"
+                },
+                {
+                    "name": "DRAM LED 8"
+                }
+            ],
+            "location": "I2C: SMBus PIIX4 adapter port 0 at 0b00 (/dev/i2c-11), address 0x71",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 0,
+                    "name": "Off",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 161,
+                    "name": "Breathing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 33,
+                    "name": "Flashing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Spectrum Cycle",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 3,
+                    "name": "Rainbow",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase Fade",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Random Flicker",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                }
+            ],
+            "name": "ENE DRAM",
+            "serial": "",
+            "type": 1,
+            "vendor": "ENE",
+            "version": "AUDA0-E6K5-0101",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 4096,
+                    "leds_count": 8,
+                    "leds_max": 8,
+                    "leds_min": 8,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "DRAM",
+                    "type": 1
+                }
+            ]
+        },
+        {
+            "active_mode": 2,
+            "colors": [
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720
+            ],
+            "configuration": null,
+            "description": "ENE SMBus Device",
+            "display_name": "",
+            "flags": 2,
+            "leds": [
+                {
+                    "name": "DRAM LED 1"
+                },
+                {
+                    "name": "DRAM LED 2"
+                },
+                {
+                    "name": "DRAM LED 3"
+                },
+                {
+                    "name": "DRAM LED 4"
+                },
+                {
+                    "name": "DRAM LED 5"
+                },
+                {
+                    "name": "DRAM LED 6"
+                },
+                {
+                    "name": "DRAM LED 7"
+                },
+                {
+                    "name": "DRAM LED 8"
+                }
+            ],
+            "location": "I2C: SMBus PIIX4 adapter port 0 at 0b00 (/dev/i2c-11), address 0x73",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 0,
+                    "name": "Off",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 161,
+                    "name": "Breathing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 33,
+                    "name": "Flashing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Spectrum Cycle",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 3,
+                    "name": "Rainbow",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase Fade",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Random Flicker",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                }
+            ],
+            "name": "ENE DRAM",
+            "serial": "",
+            "type": 1,
+            "vendor": "ENE",
+            "version": "AUDA0-E6K5-0101",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 4096,
+                    "leds_count": 8,
+                    "leds_max": 8,
+                    "leds_min": 8,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "DRAM",
+                    "type": 1
+                }
+            ]
+        },
+        {
+            "active_mode": 2,
+            "colors": [
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720,
+                16766720
+            ],
+            "configuration": null,
+            "description": "ENE SMBus Device",
+            "display_name": "",
+            "flags": 2,
+            "leds": [
+                {
+                    "name": "Unknown LED 1"
+                },
+                {
+                    "name": "Unknown LED 2"
+                },
+                {
+                    "name": "Unknown LED 3"
+                },
+                {
+                    "name": "Unknown LED 4"
+                },
+                {
+                    "name": "Unknown LED 5"
+                },
+                {
+                    "name": "Unknown LED 6"
+                },
+                {
+                    "name": "Unknown LED 7"
+                },
+                {
+                    "name": "Unknown LED 8"
+                },
+                {
+                    "name": "Unknown LED 9"
+                },
+                {
+                    "name": "Unknown LED 10"
+                },
+                {
+                    "name": "Unknown LED 11"
+                },
+                {
+                    "name": "Unknown LED 12"
+                },
+                {
+                    "name": "Unknown LED 13"
+                },
+                {
+                    "name": "Unknown LED 14"
+                },
+                {
+                    "name": "Unknown LED 15"
+                },
+                {
+                    "name": "Unknown LED 16"
+                },
+                {
+                    "name": "Unknown LED 17"
+                },
+                {
+                    "name": "Unknown LED 18"
+                },
+                {
+                    "name": "Unknown LED 19"
+                },
+                {
+                    "name": "Unknown LED 20"
+                },
+                {
+                    "name": "Unknown LED 21"
+                },
+                {
+                    "name": "Unknown LED 22"
+                },
+                {
+                    "name": "Unknown LED 23"
+                },
+                {
+                    "name": "Unknown LED 24"
+                },
+                {
+                    "name": "Unknown LED 25"
+                },
+                {
+                    "name": "Unknown LED 26"
+                },
+                {
+                    "name": "Unknown LED 27"
+                },
+                {
+                    "name": "Unknown LED 28"
+                },
+                {
+                    "name": "Unknown LED 29"
+                },
+                {
+                    "name": "Unknown LED 30"
+                }
+            ],
+            "location": "I2C: NVIDIA i2c adapter 1 at 1:00.0\n (/dev/i2c-1), address 0x67",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 0,
+                    "name": "Off",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 161,
+                    "name": "Breathing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 33,
+                    "name": "Flashing",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Spectrum Cycle",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 3,
+                    "name": "Rainbow",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase Fade",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 163,
+                    "name": "Chase",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 1,
+                    "name": "Random Flicker",
+                    "speed": 2,
+                    "speed_max": 0,
+                    "speed_min": 4
+                }
+            ],
+            "name": "ASUS ROG ASTRAL GeForce RTX 5080 OC WHITE",
+            "serial": "",
+            "type": 2,
+            "vendor": "ASUS",
+            "version": "AUMA0-E6K5-1113",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 4096,
+                    "leds_count": 30,
+                    "leds_max": 30,
+                    "leds_min": 30,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Unknown",
+                    "type": 1
+                }
+            ]
+        },
+        {
+            "active_mode": 2,
+            "colors": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "configuration": null,
+            "description": "ASUS Aura USB Mainboard Device",
+            "display_name": "",
+            "flags": 2,
+            "leds": [
+                {
+                    "name": "Aura Mainboard, LED 1"
+                },
+                {
+                    "name": "Aura Mainboard, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 8"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 9"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 10"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 11"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 12"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 13"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 14"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 15"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 16"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 17"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 18"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 19"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 20"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 21"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 22"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 23"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 24"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 25"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 26"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 27"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 28"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 29"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 30"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 31"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 32"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 33"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 34"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 35"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 36"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 37"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 38"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 39"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 40"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 41"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 42"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 43"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 44"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 45"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 46"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 47"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 48"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 49"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 50"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 51"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 52"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 53"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 54"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 55"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 56"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 57"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 58"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 59"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 60"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 61"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 62"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 63"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 64"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 65"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 66"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 67"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 68"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 69"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 70"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 71"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 72"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 73"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 74"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 75"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 76"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 77"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 78"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 79"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 80"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 81"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 82"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 83"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 84"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 85"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 86"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 87"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 88"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 89"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 90"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 91"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 92"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 93"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 94"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 95"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 96"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 97"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 98"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 99"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 100"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 101"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 102"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 103"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 104"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 105"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 106"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 107"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 108"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 109"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 110"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 111"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 112"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 113"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 114"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 115"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 116"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 117"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 118"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 119"
+                },
+                {
+                    "name": "Addressable RGB Header 1, LED 120"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 8"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 9"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 10"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 11"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 12"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 13"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 14"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 15"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 16"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 17"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 18"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 19"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 20"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 21"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 22"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 23"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 24"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 25"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 26"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 27"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 28"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 29"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 30"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 31"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 32"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 33"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 34"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 35"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 36"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 37"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 38"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 39"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 40"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 41"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 42"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 43"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 44"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 45"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 46"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 47"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 48"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 49"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 50"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 51"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 52"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 53"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 54"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 55"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 56"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 57"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 58"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 59"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 60"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 61"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 62"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 63"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 64"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 65"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 66"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 67"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 68"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 69"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 70"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 71"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 72"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 73"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 74"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 75"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 76"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 77"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 78"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 79"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 80"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 81"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 82"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 83"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 84"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 85"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 86"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 87"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 88"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 89"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 90"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 91"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 92"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 93"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 94"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 95"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 96"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 97"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 98"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 99"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 100"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 101"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 102"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 103"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 104"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 105"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 106"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 107"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 108"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 109"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 110"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 111"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 112"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 113"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 114"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 115"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 116"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 117"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 118"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 119"
+                },
+                {
+                    "name": "Addressable RGB Header 2, LED 120"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 1"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 2"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 3"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 4"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 5"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 6"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 7"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 8"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 9"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 10"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 11"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 12"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 13"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 14"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 15"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 16"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 17"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 18"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 19"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 20"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 21"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 22"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 23"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 24"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 25"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 26"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 27"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 28"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 29"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 30"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 31"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 32"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 33"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 34"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 35"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 36"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 37"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 38"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 39"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 40"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 41"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 42"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 43"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 44"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 45"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 46"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 47"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 48"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 49"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 50"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 51"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 52"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 53"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 54"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 55"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 56"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 57"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 58"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 59"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 60"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 61"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 62"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 63"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 64"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 65"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 66"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 67"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 68"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 69"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 70"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 71"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 72"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 73"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 74"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 75"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 76"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 77"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 78"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 79"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 80"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 81"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 82"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 83"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 84"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 85"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 86"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 87"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 88"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 89"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 90"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 91"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 92"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 93"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 94"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 95"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 96"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 97"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 98"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 99"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 100"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 101"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 102"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 103"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 104"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 105"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 106"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 107"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 108"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 109"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 110"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 111"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 112"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 113"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 114"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 115"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 116"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 117"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 118"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 119"
+                },
+                {
+                    "name": "Addressable RGB Header 3, LED 120"
+                }
+            ],
+            "location": "HID: /dev/hidraw4",
+            "modes": [
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 1,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 32,
+                    "name": "Direct",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Off",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        16766720
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Static",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Breathing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Flashing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Rainbow",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Chase Fade",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 2,
+                    "colors": [
+                        0
+                    ],
+                    "colors_max": 1,
+                    "colors_min": 1,
+                    "direction": 0,
+                    "flags": 320,
+                    "name": "Chase",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Breathing",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Chase Fade",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Chase",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Spectrum Cycle Wave",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Chase Rainbow Pulse",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Random Flicker",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Gentle Transition",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Wave Propagation",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Wave Propagation Pause",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                },
+                {
+                    "brightness": 0,
+                    "brightness_max": 0,
+                    "brightness_min": 0,
+                    "color_mode": 0,
+                    "colors_max": 0,
+                    "colors_min": 0,
+                    "direction": 0,
+                    "flags": 256,
+                    "name": "Red Pulse",
+                    "speed": 0,
+                    "speed_max": 0,
+                    "speed_min": 0
+                }
+            ],
+            "name": "ASUS ROG STRIX B850-A GAMING WIFI",
+            "serial": "9876543210",
+            "type": 0,
+            "vendor": "ASUS",
+            "version": "AULA3-AR32-0309",
+            "zones": [
+                {
+                    "display_name": "",
+                    "flags": 4096,
+                    "leds_count": 2,
+                    "leds_max": 2,
+                    "leds_min": 2,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Aura Mainboard",
+                    "type": 1
+                },
+                {
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Addressable RGB Header 1",
+                    "type": 1
+                },
+                {
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Addressable RGB Header 2",
+                    "type": 1
+                },
+                {
+                    "display_name": "",
+                    "flags": 4158,
+                    "leds_count": 120,
+                    "leds_max": 500,
+                    "leds_min": 0,
+                    "matrix_map": {
+                        "height": 0,
+                        "width": 0
+                    },
+                    "name": "Addressable RGB Header 3",
+                    "type": 1
+                }
+            ]
+        }
+    ],
+    "profile_name": "cyan",
+    "profile_version": 6
+}
