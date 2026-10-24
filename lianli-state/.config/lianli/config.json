@@ -1,10 +1,12 @@
 {
+  "turn_off_lcds_on_shutdown": true,
   "default_fps": 30.0,
+  "hardware_video": false,
   "hid_backend": "hidraw",
   "lcds": [
     {
       "index": null,
-      "serial": "hid:74bac02145160f66",
+      "serial": "hid:1cbe:0005:6-9.7.3",
       "type": "custom",
       "path": null,
       "fps": 15.0,
@@ -22,11 +24,12 @@
       "template_id": "user-net-usage",
       "smooth_edges": null,
       "custom_h264": null,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     },
     {
       "index": null,
-      "serial": "hid:c47bf810781e0ea6",
+      "serial": "hid:1cbe:0005:6-12.3.3",
       "type": "custom",
       "path": null,
       "fps": 15.0,
@@ -44,11 +47,12 @@
       "template_id": "user-cpu-temp",
       "smooth_edges": null,
       "custom_h264": null,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     },
     {
       "index": null,
-      "serial": "hid:d4996409151f15e6",
+      "serial": "hid:1cbe:0005:6-9.7.2",
       "type": "custom",
       "path": null,
       "fps": 15.0,
@@ -66,11 +70,12 @@
       "template_id": "user-ping",
       "smooth_edges": null,
       "custom_h264": null,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     },
     {
       "index": null,
-      "serial": "hid:fb81fbb9531f0e66",
+      "serial": "hid:1cbe:0005:6-12.3.1",
       "type": "custom",
       "path": null,
       "fps": 15.0,
@@ -88,11 +93,12 @@
       "template_id": "user-ram-usage",
       "smooth_edges": null,
       "custom_h264": null,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     },
     {
       "index": null,
-      "serial": "hid:8589903a841e1264",
+      "serial": "hid:1cbe:0005:6-12.3.2",
       "type": "custom",
       "path": null,
       "fps": 15.0,
@@ -110,11 +116,12 @@
       "template_id": "user-cpu-usage",
       "smooth_edges": null,
       "custom_h264": null,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     },
     {
       "index": null,
-      "serial": "hid:382a0bafa4860706",
+      "serial": "hid:1cbe:a088:6-9.3.2",
       "type": "custom",
       "path": null,
       "fps": 30.0,
@@ -132,7 +139,8 @@
       "template_id": "user-8inch-88003",
       "smooth_edges": null,
       "custom_h264": true,
-      "aio_512_frame": null
+      "aio_512_frame": null,
+      "brightness": 100
     }
   ],
   "fan_curves": [],
@@ -141,6 +149,8 @@
     "enabled": true,
     "openrgb_server": true,
     "openrgb_port": 6743,
+    "openrgb_regions": false,
+    "openrgb_per_fan_zones": false,
     "devices": [
       {
         "device_id": "hid:0416:8050:6-9.3.3",
@@ -169,7 +179,7 @@
         ]
       },
       {
-        "device_id": "hid:5a23c13deac4c205w",
+        "device_id": "hid:1cbe:a034:6-12.7",
         "mb_rgb_sync": false,
         "zones": [
           {
@@ -195,7 +205,7 @@
         ]
       },
       {
-        "device_id": "hid:6243168001",
+        "device_id": "hid:0cf2:a200:6-9.4",
         "mb_rgb_sync": false,
         "zones": [
           {
@@ -650,7 +660,7 @@
         "off"
       ],
       "theme_index": 7,
-      "brightness": 80,
+      "brightness": 100,
       "rotation": 2,
       "loop_interval": 3,
       "cpu_temp_source": null,
@@ -700,6 +710,5 @@
     }
   },
   "rgb_drift_detection_enabled": true,
-  "rgb_drift_detection_interval_ms": 1000,
-  "hardware_video": true
+  "rgb_drift_detection_interval_ms": 1000
 }

@@ -17,47 +17,40 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/bg_space_fan_400.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/fan_overlays/cpu_temp.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-temp",
-          "x": 200,
-          "y": 200,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -66,8 +59,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               20,
@@ -85,19 +78,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-temp",
-          "x": 200,
-          "y": 195,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-temp",
           "kind": {
             "type": "value_text",
             "source": {
@@ -109,7 +134,7 @@
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -129,8 +154,17 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 195.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -153,47 +187,40 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/bg_space_fan_400.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/fan_overlays/cpu_usage.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-cpu",
-          "x": 200,
-          "y": 200,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -202,8 +229,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               20,
@@ -221,19 +248,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-cpu",
-          "x": 200,
-          "y": 195,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-cpu",
           "kind": {
             "type": "value_text",
             "source": {
@@ -245,7 +304,7 @@
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -265,8 +324,17 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 195.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -289,47 +357,40 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/bg_space_fan_400.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/fan_overlays/ram_usage.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-ram",
-          "x": 200,
-          "y": 200,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -338,8 +399,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               20,
@@ -357,19 +418,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-ram",
-          "x": 200,
-          "y": 195,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-ram",
           "kind": {
             "type": "value_text",
             "source": {
@@ -381,7 +474,7 @@
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -401,8 +494,17 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 195.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -425,47 +527,40 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/bg_space_fan_400.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/fan_overlays/net_usage.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-net",
-          "x": 200,
-          "y": 200,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -474,8 +569,8 @@
             },
             "value_min": 0.0,
             "value_max": 1000.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               20,
@@ -493,19 +588,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-net-kb",
-          "x": 200,
-          "y": 186,
-          "width": 260,
-          "height": 90,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-net-kb",
           "kind": {
             "type": "value_text",
             "source": {
@@ -517,7 +644,7 @@
             "font": {
               "path": null
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -546,19 +673,20 @@
                 ],
                 "alpha": 0
               }
-            ]
-          }
-        },
-        {
-          "id": "value-net-mb",
-          "x": 200,
-          "y": 186,
-          "width": 260,
-          "height": 90,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 186.0,
+          "width": 260.0,
+          "height": 90.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-net-mb",
           "kind": {
             "type": "value_text",
             "source": {
@@ -570,7 +698,7 @@
             "font": {
               "path": null
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -599,8 +727,17 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 186.0,
+          "width": 260.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -623,47 +760,40 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/bg_space_fan_400.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 200,
-          "y": 200,
-          "width": 400,
-          "height": 400,
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/fan_overlays/ping.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 400.0,
+          "height": 400.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-ping",
-          "x": 200,
-          "y": 200,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -672,8 +802,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               20,
@@ -691,19 +821,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
+          },
+          "x": 200.0,
+          "y": 200.0,
+          "width": 410.0,
+          "height": 410.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "value-ping-lo",
-          "x": 200,
-          "y": 190,
-          "width": 220,
-          "height": 80,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "value_text",
             "source": {
@@ -715,7 +877,7 @@
             "font": {
               "path": null
             },
-            "font_size": 86,
+            "font_size": 86.0,
             "color": [
               255,
               255,
@@ -744,19 +906,20 @@
                 ],
                 "alpha": 0
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 190.0,
+          "width": 220.0,
+          "height": 80.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "value-ping-hi",
-          "x": 200,
-          "y": 190,
-          "width": 220,
-          "height": 80,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "value_text",
             "source": {
@@ -768,7 +931,7 @@
             "font": {
               "path": null
             },
-            "font_size": 86,
+            "font_size": 86.0,
             "color": [
               255,
               255,
@@ -797,19 +960,20 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "value-avg-lo",
-          "x": 200,
-          "y": 279,
-          "width": 200,
-          "height": 50,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 190.0,
+          "width": 220.0,
+          "height": 80.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-avg-lo",
           "kind": {
             "type": "value_text",
             "source": {
@@ -821,7 +985,7 @@
             "font": {
               "path": null
             },
-            "font_size": 36,
+            "font_size": 36.0,
             "color": [
               255,
               255,
@@ -850,19 +1014,20 @@
                 ],
                 "alpha": 0
               }
-            ]
-          }
-        },
-        {
-          "id": "value-avg-hi",
-          "x": 200,
-          "y": 279,
-          "width": 200,
-          "height": 50,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 279.0,
+          "width": 200.0,
+          "height": 50.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-avg-hi",
           "kind": {
             "type": "value_text",
             "source": {
@@ -874,7 +1039,7 @@
             "font": {
               "path": null
             },
-            "font_size": 36,
+            "font_size": 36.0,
             "color": [
               255,
               255,
@@ -903,8 +1068,17 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 200.0,
+          "y": 279.0,
+          "width": 200.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -927,70 +1101,63 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 960,
-          "y": 240,
-          "width": 1920,
-          "height": 480,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": 30,
           "kind": {
             "type": "video",
             "path": "/home/mr/.config/lianli/media/bg_space_1920x480.mp4",
             "loop_playback": true,
             "opacity": 1.0,
-            "fit": "cover",
-            "corner_radius": 0.0
-          }
-        },
-        {
-          "id": "label-cpu-0",
-          "x": 240,
-          "y": 155,
-          "width": 200,
-          "height": 50,
+            "fit": "cover"
+          },
+          "x": 960.0,
+          "y": 240.0,
+          "width": 1920.0,
+          "height": 480.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": 30.0
+        },
+        {
+          "id": "label-cpu-0",
           "kind": {
             "type": "label",
             "text": "CPU",
             "font": {
               "path": null
             },
-            "font_size": 44,
+            "font_size": 44.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 155.0,
+          "width": 200.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-temp-0",
-          "x": 240,
-          "y": 240,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
               "type": "hwmon",
               "name": "k10temp",
-              "label": "Tctl"
+              "label": "Tctl",
+              "device_path": ""
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               88,
@@ -1008,32 +1175,65 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-temp-0",
-          "x": 240,
-          "y": 235,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 240.0,
+          "y": 240.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-temp-0",
           "kind": {
             "type": "value_text",
             "source": {
               "type": "hwmon",
               "name": "k10temp",
-              "label": "Tctl"
+              "label": "Tctl",
+              "device_path": ""
             },
             "format": "{:.0}",
             "unit": "°C",
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -1053,71 +1253,74 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 235.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "label-temp-0",
-          "x": 240,
-          "y": 315,
-          "width": 160,
-          "height": 40,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "TEMP",
             "font": {
               "path": null
             },
-            "font_size": 34,
+            "font_size": 34.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-cpu-1",
-          "x": 720,
-          "y": 155,
-          "width": 200,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 315.0,
+          "width": 160.0,
+          "height": 40.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-cpu-1",
           "kind": {
             "type": "label",
             "text": "CPU",
             "font": {
               "path": null
             },
-            "font_size": 44,
+            "font_size": 44.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 155.0,
+          "width": 200.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-cpu-1",
-          "x": 720,
-          "y": 240,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -1125,8 +1328,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               88,
@@ -1144,19 +1347,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-cpu-1",
-          "x": 720,
-          "y": 235,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 720.0,
+          "y": 240.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-cpu-1",
           "kind": {
             "type": "value_text",
             "source": {
@@ -1167,7 +1402,7 @@
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -1187,71 +1422,74 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 235.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "label-usage-1",
-          "x": 720,
-          "y": 315,
-          "width": 160,
-          "height": 40,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "USAGE",
             "font": {
               "path": null
             },
-            "font_size": 34,
+            "font_size": 34.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-ram-2",
-          "x": 1200,
-          "y": 155,
-          "width": 200,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 315.0,
+          "width": 160.0,
+          "height": 40.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-ram-2",
           "kind": {
             "type": "label",
             "text": "RAM",
             "font": {
               "path": null
             },
-            "font_size": 44,
+            "font_size": 44.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 155.0,
+          "width": 200.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-ram-2",
-          "x": 1200,
-          "y": 240,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -1259,8 +1497,8 @@
             },
             "value_min": 0.0,
             "value_max": 100.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               88,
@@ -1278,19 +1516,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-ram-2",
-          "x": 1200,
-          "y": 235,
-          "width": 200,
-          "height": 90,
+          },
+          "x": 1200.0,
+          "y": 240.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-ram-2",
           "kind": {
             "type": "value_text",
             "source": {
@@ -1301,7 +1571,7 @@
             "font": {
               "path": null
             },
-            "font_size": 96,
+            "font_size": 96.0,
             "color": [
               255,
               255,
@@ -1321,71 +1591,74 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 235.0,
+          "width": 200.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "label-mem-2",
-          "x": 1200,
-          "y": 315,
-          "width": 160,
-          "height": 40,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "USAGE",
             "font": {
               "path": null
             },
-            "font_size": 34,
+            "font_size": 34.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-net-3",
-          "x": 1680,
-          "y": 155,
-          "width": 200,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 315.0,
+          "width": 160.0,
+          "height": 40.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-net-3",
           "kind": {
             "type": "label",
             "text": "NET",
             "font": {
               "path": null
             },
-            "font_size": 44,
+            "font_size": 44.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 155.0,
+          "width": 200.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "gauge-net-3",
-          "x": 1680,
-          "y": 240,
-          "width": 410,
-          "height": 410,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "radial_gauge",
             "source": {
@@ -1394,8 +1667,8 @@
             },
             "value_min": 0.0,
             "value_max": 10240.0,
-            "start_angle": 270,
-            "sweep_angle": 360,
+            "start_angle": 270.0,
+            "sweep_angle": 360.0,
             "inner_radius_pct": 0.73,
             "background_color": [
               88,
@@ -1413,19 +1686,51 @@
                 ],
                 "alpha": 230
               }
+            ],
+            "bg_corner_radius": 0.0,
+            "value_corner_radius": 0.0,
+            "gradient": false,
+            "gradient_stops": [
+              {
+                "position": 0.0,
+                "color": [
+                  45,
+                  110,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 50.0,
+                "color": [
+                  170,
+                  80,
+                  255
+                ],
+                "alpha": 255
+              },
+              {
+                "position": 100.0,
+                "color": [
+                  255,
+                  80,
+                  190
+                ],
+                "alpha": 255
+              }
             ]
-          }
-        },
-        {
-          "id": "value-net-3",
-          "x": 1680,
-          "y": 235,
-          "width": 260,
-          "height": 90,
+          },
+          "x": 1680.0,
+          "y": 240.0,
+          "width": 410.0,
+          "height": 410.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-net-3",
           "kind": {
             "type": "value_text",
             "source": {
@@ -1437,7 +1742,7 @@
             "font": {
               "path": null
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -1457,34 +1762,44 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 235.0,
+          "width": 260.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "label-speed-3",
-          "x": 1680,
-          "y": 315,
-          "width": 200,
-          "height": 40,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "TRAFFIC",
             "font": {
               "path": null
             },
-            "font_size": 34,
+            "font_size": 34.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 315.0,
+          "width": 200.0,
+          "height": 40.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -1507,65 +1822,58 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 960,
-          "y": 240,
-          "width": 1920,
-          "height": 480,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": 30,
           "kind": {
             "type": "video",
             "path": "/home/mr/.config/lianli/media/bg_space_1920x480.mp4",
             "loop_playback": true,
             "opacity": 1.0,
-            "fit": "cover",
-            "corner_radius": 0.0
-          }
+            "fit": "cover"
+          },
+          "x": 960.0,
+          "y": 240.0,
+          "width": 1920.0,
+          "height": 480.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": 30.0
         },
         {
           "id": "label-top-0",
-          "x": 240,
-          "y": 90,
-          "width": 400,
-          "height": 50,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "CPU",
             "font": {
               "path": null
             },
-            "font_size": 48,
+            "font_size": 48.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 90.0,
+          "width": 400.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "bar-0",
-          "x": 240,
-          "y": 195,
-          "width": 420,
-          "height": 44,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "horizontal_bar",
             "source": {
               "type": "hwmon",
               "name": "k10temp",
-              "label": "Tctl"
+              "label": "Tctl",
+              "device_path": ""
             },
             "value_min": 0.0,
             "value_max": 100.0,
@@ -1575,7 +1883,7 @@
               68,
               180
             ],
-            "corner_radius": 10,
+            "corner_radius": 10.0,
             "ranges": [
               {
                 "max": null,
@@ -1587,31 +1895,32 @@
                 "alpha": 230
               }
             ]
-          }
-        },
-        {
-          "id": "value-0",
-          "x": 240,
-          "y": 290,
-          "width": 420,
-          "height": 110,
+          },
+          "x": 240.0,
+          "y": 195.0,
+          "width": 420.0,
+          "height": 44.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-0",
           "kind": {
             "type": "value_text",
             "source": {
               "type": "hwmon",
               "name": "k10temp",
-              "label": "Tctl"
+              "label": "Tctl",
+              "device_path": ""
             },
             "format": "{:.0}",
             "unit": "°C",
             "font": {
               "path": null
             },
-            "font_size": 90,
+            "font_size": 90.0,
             "color": [
               255,
               255,
@@ -1631,71 +1940,74 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "label-bot-0",
-          "x": 240,
-          "y": 390,
-          "width": 400,
-          "height": 36,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 290.0,
+          "width": 420.0,
+          "height": 110.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-bot-0",
           "kind": {
             "type": "label",
             "text": "TEMP",
             "font": {
               "path": null
             },
-            "font_size": 30,
+            "font_size": 30.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-top-1",
-          "x": 720,
-          "y": 90,
-          "width": 400,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 240.0,
+          "y": 390.0,
+          "width": 400.0,
+          "height": 36.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-top-1",
           "kind": {
             "type": "label",
             "text": "CPU",
             "font": {
               "path": null
             },
-            "font_size": 48,
+            "font_size": 48.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 90.0,
+          "width": 400.0,
+          "height": 50.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "bar-1",
-          "x": 720,
-          "y": 195,
-          "width": 420,
-          "height": 44,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "horizontal_bar",
             "source": {
@@ -1709,7 +2021,7 @@
               68,
               180
             ],
-            "corner_radius": 10,
+            "corner_radius": 10.0,
             "ranges": [
               {
                 "max": null,
@@ -1721,18 +2033,18 @@
                 "alpha": 230
               }
             ]
-          }
+          },
+          "x": 720.0,
+          "y": 195.0,
+          "width": 420.0,
+          "height": 44.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "value-1",
-          "x": 720,
-          "y": 290,
-          "width": 420,
-          "height": 110,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "value_text",
             "source": {
@@ -1743,7 +2055,7 @@
             "font": {
               "path": null
             },
-            "font_size": 90,
+            "font_size": 90.0,
             "color": [
               255,
               255,
@@ -1763,71 +2075,74 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "label-bot-1",
-          "x": 720,
-          "y": 390,
-          "width": 400,
-          "height": 36,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 290.0,
+          "width": 420.0,
+          "height": 110.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-bot-1",
           "kind": {
             "type": "label",
             "text": "LOAD",
             "font": {
               "path": null
             },
-            "font_size": 30,
+            "font_size": 30.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-top-2",
-          "x": 1200,
-          "y": 90,
-          "width": 400,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 720.0,
+          "y": 390.0,
+          "width": 400.0,
+          "height": 36.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-top-2",
           "kind": {
             "type": "label",
             "text": "GPU",
             "font": {
               "path": null
             },
-            "font_size": 48,
+            "font_size": 48.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "bar-2",
-          "x": 1200,
-          "y": 195,
-          "width": 420,
-          "height": 44,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 90.0,
+          "width": 400.0,
+          "height": 50.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bar-2",
           "kind": {
             "type": "horizontal_bar",
             "source": {
@@ -1842,7 +2157,7 @@
               68,
               180
             ],
-            "corner_radius": 10,
+            "corner_radius": 10.0,
             "ranges": [
               {
                 "max": null,
@@ -1854,18 +2169,18 @@
                 "alpha": 230
               }
             ]
-          }
-        },
-        {
-          "id": "value-2",
-          "x": 1200,
-          "y": 290,
-          "width": 420,
-          "height": 110,
+          },
+          "x": 1200.0,
+          "y": 195.0,
+          "width": 420.0,
+          "height": 44.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-2",
           "kind": {
             "type": "value_text",
             "source": {
@@ -1877,7 +2192,7 @@
             "font": {
               "path": null
             },
-            "font_size": 90,
+            "font_size": 90.0,
             "color": [
               255,
               255,
@@ -1897,77 +2212,81 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "label-bot-2",
-          "x": 1200,
-          "y": 390,
-          "width": 400,
-          "height": 36,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 290.0,
+          "width": 420.0,
+          "height": 110.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-bot-2",
           "kind": {
             "type": "label",
             "text": "LOAD",
             "font": {
               "path": null
             },
-            "font_size": 30,
+            "font_size": 30.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "label-top-3",
-          "x": 1680,
-          "y": 90,
-          "width": 400,
-          "height": 50,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1200.0,
+          "y": 390.0,
+          "width": 400.0,
+          "height": 36.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-top-3",
           "kind": {
             "type": "label",
             "text": "GPU",
             "font": {
               "path": null
             },
-            "font_size": 48,
+            "font_size": 48.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
-        },
-        {
-          "id": "bar-3",
-          "x": 1680,
-          "y": 195,
-          "width": 420,
-          "height": 44,
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 90.0,
+          "width": 400.0,
+          "height": 50.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "bar-3",
           "kind": {
             "type": "horizontal_bar",
             "source": {
               "type": "hwmon",
               "name": "amdgpu",
-              "label": "edge"
+              "label": "edge",
+              "device_path": ""
             },
             "value_min": 0.0,
             "value_max": 100.0,
@@ -1977,7 +2296,7 @@
               68,
               180
             ],
-            "corner_radius": 10,
+            "corner_radius": 10.0,
             "ranges": [
               {
                 "max": null,
@@ -1989,31 +2308,32 @@
                 "alpha": 230
               }
             ]
-          }
-        },
-        {
-          "id": "value-3",
-          "x": 1680,
-          "y": 290,
-          "width": 420,
-          "height": 110,
+          },
+          "x": 1680.0,
+          "y": 195.0,
+          "width": 420.0,
+          "height": 44.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "value-3",
           "kind": {
             "type": "value_text",
             "source": {
               "type": "hwmon",
               "name": "amdgpu",
-              "label": "edge"
+              "label": "edge",
+              "device_path": ""
             },
             "format": "{:.0}",
             "unit": "°C",
             "font": {
               "path": null
             },
-            "font_size": 90,
+            "font_size": 90.0,
             "color": [
               255,
               255,
@@ -2033,34 +2353,44 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "label-bot-3",
-          "x": 1680,
-          "y": 390,
-          "width": 400,
-          "height": 36,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 290.0,
+          "width": 420.0,
+          "height": 110.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "label-bot-3",
           "kind": {
             "type": "label",
             "text": "TEMP",
             "font": {
               "path": null
             },
-            "font_size": 30,
+            "font_size": 30.0,
             "color": [
               234,
               118,
               203,
               255
             ],
-            "align": "center"
-          }
+            "align": "center",
+            "letter_spacing": 0.0
+          },
+          "x": 1680.0,
+          "y": 390.0,
+          "width": 400.0,
+          "height": 36.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         }
       ],
       "rotated": false,
@@ -2083,50 +2413,41 @@
       "widgets": [
         {
           "id": "bg-video",
-          "x": 960,
-          "y": 240,
-          "width": 1920,
-          "height": 480,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": 30,
           "kind": {
             "type": "video",
             "path": "/home/mr/.config/lianli/media/bg_space_1920x480.mp4",
             "loop_playback": true,
             "opacity": 1.0,
-            "fit": "cover",
-            "corner_radius": 0.0
-          }
-        },
-        {
-          "id": "bg-overlay",
-          "x": 960,
-          "y": 240,
-          "width": 1920,
-          "height": 480,
+            "fit": "cover"
+          },
+          "x": 960.0,
+          "y": 240.0,
+          "width": 1920.0,
+          "height": 480.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": null,
-          "fps": null,
+          "fps": 30.0
+        },
+        {
+          "id": "bg-overlay",
           "kind": {
             "type": "image",
             "path": "/home/mr/.config/lianli/media/88003_overlay.png",
             "opacity": 1.0,
             "fit": "cover"
-          }
+          },
+          "x": 960.0,
+          "y": 240.0,
+          "width": 1920.0,
+          "height": 480.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "val-gpu-load",
-          "x": 270,
-          "y": 427,
-          "width": 300,
-          "height": 60,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": 200,
-          "fps": null,
           "kind": {
             "type": "value_text",
             "source": {
@@ -2138,7 +2459,7 @@
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -2158,19 +2479,20 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "val-cpu-load",
-          "x": 1633,
-          "y": 427,
-          "width": 300,
-          "height": 60,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 270.0,
+          "y": 427.0,
+          "width": 300.0,
+          "height": 60.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "val-cpu-load",
           "kind": {
             "type": "value_text",
             "source": {
@@ -2182,7 +2504,7 @@
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -2202,19 +2524,20 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "val-ram",
-          "x": 960,
-          "y": 427,
-          "width": 500,
-          "height": 80,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1633.0,
+          "y": 427.0,
+          "width": 300.0,
+          "height": 60.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "val-ram",
           "kind": {
             "type": "value_text",
             "source": {
@@ -2226,7 +2549,7 @@
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 78,
+            "font_size": 78.0,
             "color": [
               255,
               255,
@@ -2246,19 +2569,20 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "val-gpu-temp",
-          "x": 180,
-          "y": 210,
-          "width": 300,
-          "height": 170,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 960.0,
+          "y": 427.0,
+          "width": 500.0,
+          "height": 80.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "val-gpu-temp",
           "kind": {
             "type": "value_text",
             "source": {
@@ -2270,7 +2594,7 @@
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 269,
+            "font_size": 269.0,
             "color": [
               255,
               255,
@@ -2290,19 +2614,20 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
-        },
-        {
-          "id": "val-cpu-temp",
-          "x": 1660,
-          "y": 210,
-          "width": 300,
-          "height": 170,
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 180.0,
+          "y": 210.0,
+          "width": 300.0,
+          "height": 170.0,
           "rotation": 0.0,
           "visible": true,
           "update_interval_ms": 200,
-          "fps": null,
+          "fps": null
+        },
+        {
+          "id": "val-cpu-temp",
           "kind": {
             "type": "value_text",
             "source": {
@@ -2314,7 +2639,7 @@
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 269,
+            "font_size": 269.0,
             "color": [
               255,
               255,
@@ -2334,26 +2659,27 @@
                 ],
                 "alpha": 255
               }
-            ]
-          }
+            ],
+            "letter_spacing": 0.0
+          },
+          "x": 1660.0,
+          "y": 210.0,
+          "width": 300.0,
+          "height": 170.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": 200,
+          "fps": null
         },
         {
           "id": "clock",
-          "x": 960,
-          "y": 170,
-          "width": 800,
-          "height": 260,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "clock_digital",
             "format": "%H:%M",
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 310,
+            "font_size": 310.0,
             "color": [
               255,
               255,
@@ -2362,59 +2688,69 @@
             ],
             "align": "center",
             "letter_spacing": 0.0
-          }
+          },
+          "x": 960.0,
+          "y": 170.0,
+          "width": 800.0,
+          "height": 260.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "unit-gpu-temp",
-          "x": 330,
-          "y": 165,
-          "width": 100,
-          "height": 90,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "°C",
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 101,
+            "font_size": 101.0,
             "color": [
               255,
               255,
               255,
               255
             ],
-            "align": "left"
-          }
+            "align": "left",
+            "letter_spacing": 0.0
+          },
+          "x": 330.0,
+          "y": 165.0,
+          "width": 100.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         },
         {
           "id": "unit-cpu-temp",
-          "x": 1810,
-          "y": 165,
-          "width": 100,
-          "height": 90,
-          "rotation": 0.0,
-          "visible": true,
-          "update_interval_ms": null,
-          "fps": null,
           "kind": {
             "type": "label",
             "text": "°C",
             "font": {
               "path": "/home/mr/.local/share/fonts/bebas_neue/BebasNeue-Regular.ttf"
             },
-            "font_size": 101,
+            "font_size": 101.0,
             "color": [
               255,
               255,
               255,
               255
             ],
-            "align": "left"
-          }
+            "align": "left",
+            "letter_spacing": 0.0
+          },
+          "x": 1810.0,
+          "y": 165.0,
+          "width": 100.0,
+          "height": 90.0,
+          "rotation": 0.0,
+          "visible": true,
+          "update_interval_ms": null,
+          "fps": null
         }
       ],
       "rotated": false,
