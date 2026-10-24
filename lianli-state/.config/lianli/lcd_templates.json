@@ -2451,8 +2451,9 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/gpu_load"
+              "type": "nvidia_gpu",
+              "gpu_index": 0,
+              "metric": "usage"
             },
             "format": "{:.0}",
             "unit": "%",
@@ -2488,7 +2489,7 @@
           "height": 60.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -2496,8 +2497,7 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_load"
+              "type": "cpu_usage"
             },
             "format": "{:.0}",
             "unit": "%",
@@ -2533,7 +2533,7 @@
           "height": 60.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -2541,8 +2541,7 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/mem_used"
+              "type": "mem_used"
             },
             "format": "{:.1}",
             "unit": " / 30 GB",
@@ -2578,7 +2577,7 @@
           "height": 80.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -2586,8 +2585,9 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/gpu_temp"
+              "type": "nvidia_gpu",
+              "gpu_index": 0,
+              "metric": "temp"
             },
             "format": "{:.0}",
             "unit": "",
@@ -2623,7 +2623,7 @@
           "height": 170.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
@@ -2631,8 +2631,10 @@
           "kind": {
             "type": "value_text",
             "source": {
-              "type": "command",
-              "cmd": "cat /tmp/lianli-sensors/cpu_temp"
+              "type": "hwmon",
+              "name": "k10temp",
+              "label": "temp1",
+              "device_path": "0000:00:18.3"
             },
             "format": "{:.0}",
             "unit": "",
@@ -2668,7 +2670,7 @@
           "height": 170.0,
           "rotation": 0.0,
           "visible": true,
-          "update_interval_ms": 200,
+          "update_interval_ms": 500,
           "fps": null
         },
         {
