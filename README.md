@@ -36,6 +36,7 @@ falls back to the shared-directory rules.
     cd ~/Hellkitchen/dotfile
     stow -t ~ hypr ghostty fish starship git omarchy bin systemd herdr hass proxmox ssh hermes pypr yazi
     rm ~/.config/nvim/lua/config/keymaps.lua && stow --no-folding -t ~ nvim   # + extras line in nvim/README.md
+    stow --no-folding -t ~ gsd
     sudo stow -t / system
     yay -S herdr-bin   # replaces Omarchy's herdr, see below
     sed -i 's/^-- omarchy_default_bindings = false/omarchy_default_bindings = false/' ~/.config/hypr/hyprland.lua
@@ -97,6 +98,7 @@ and the system's own files would land in the repo.
 | pypr    | ours | ~/.config/pypr/                     | pyprland (AUR `pyprland`): bottom widgets — scratchpads sliding in from the bottom edge (yazi on SUPER+CTRL+N) |
 | yazi    | ours | ~/.config/yazi/                     | dual pane via split-tabs.yazi (Ctrl+S toggle, Tab switch, F5/F6 copy/move), on at startup when `YAZI_DUAL_PANE=1` (the bottom widget); archives: pack with compress.yazi (`c a`, `c p` with password), unpack with unar into a folder named after the archive (legacy name encodings, no `__MACOSX`); `g`-groups for jumps; Downloads sorted newest first; `y` also puts files on the Wayland clipboard; Ctrl+N drags via ripdrag (AUR). Plugins from package.toml are restored by `ya pkg install`; only our own `folder-rules.yazi` is stored |
 | nvim    | shared | ~/.config/nvim/                   | additions to Omarchy's LazyVim: global keymaps, copy-path picker, neo-tree as a float + favorites, render-markdown, en+ru spell, copy on mouse select; see nvim/README.md (incl. extras) |
+| gsd     | shared | ~/.gsd/agent/                     | gsd-pi editor keys: Ctrl+Backspace / Ctrl+Delete delete a word (keybindings.json + an extension that hands it to the editor, gsd 1.22 bug); see gsd/README.md |
 | system  | shared | /etc/                             | mnt-station SMB automount, chromium password-manager policy       |
 
 Not a stow package: `homeassistant/` is a **private git submodule**
