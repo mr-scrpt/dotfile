@@ -11,4 +11,6 @@ if ! curl -sf --max-time 1 "$URL" >/dev/null 2>&1; then
   done
   printf '\r  Model ready (%ds)%20s\n' "$((i/2))" ""
 fi
+# Inside herdr: Shift+Enter = newline (same workaround as the fish `hermes` function; upstream PR #100186).
+[[ -n ${HERDR_ENV:-} ]] && export TERM_PROGRAM=ghostty
 exec /home/mr/.local/bin/hermes -p local "$@"
