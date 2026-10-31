@@ -1,0 +1,18 @@
+diff --git i/ui-tui/src/components/textInput.tsx w/ui-tui/src/components/textInput.tsx
+index aa9d7860d2..148651f078 100644
+--- i/ui-tui/src/components/textInput.tsx
++++ w/ui-tui/src/components/textInput.tsx
+@@ -1396,7 +1396,12 @@ export function TextInput({
+         eventRaw === '\x1bv' ||
+         eventRaw === '\x1bV' ||
+         eventRaw === '\x16' ||
+-        (isMac && isActionMod(k) && inp.toLowerCase() === 'v')
++        (isMac && isActionMod(k) && inp.toLowerCase() === 'v') ||
++        // Local patch (dotfile hermes/.hermes/patches/tui-linux-paste.patch): Ghostty's
++        // modifyOtherKeys delivers Ctrl+V as CSI 27;5;118~ (decoded ctrl+'v'), never the
++        // raw \x16 above (upstream PR #88193); Shift+Insert = Hyprland SUPER+V in terminals.
++        (!isMac && inp.toLowerCase() === 'v' && (k.ctrl || k.meta)) ||
++        (k.shift && event.keypress.name === 'insert')
+       ) {
+         flushKeyBurst()
+ 

@@ -22,6 +22,12 @@ selection goes to the clipboard on release, like ghostty's `copy-on-select = cli
 (upstream keeps it macOS-only; PR NousResearch/hermes-agent#94938) — and Ctrl+Insert copies
 the selection, never interrupts (Hyprland SUPER+C sends Ctrl+Insert to terminals).
 
+`tui-linux-paste.patch` (TUI): Ctrl+V and Shift+Insert (= Hyprland SUPER+V in terminals)
+run the TUI paste handler, which attaches a clipboard image as `[[ Image N ]]` and pastes
+text as before. Stock TUI matched only the raw `\x16`, but Ghostty (modifyOtherKeys) sends
+Ctrl+V as `CSI 27;5;118~` and Shift+Insert carried no image, so an image never arrived
+(upstream PR NousResearch/hermes-agent#88193 covers Ctrl+V only).
+
 `hermes update` carries the edit through its autostash. If it reports a conflict or the
 behaviour is gone: `~/.hermes/patches/apply.sh` (idempotent; the TUI rebuilds `ui-tui/dist`
 on its next launch). Drop a patch once upstream merges the change.
