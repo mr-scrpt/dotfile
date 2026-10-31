@@ -102,3 +102,9 @@ end, { desc = "Copy Line Diagnostics" })
 map("n", "<leader>cY", function()
   require("mrscrpt.diagnostics").copy()
 end, { desc = "Copy Buffer Diagnostics" })
+
+-- Hyprland SUPER+V sends Shift+Insert to terminals. Ghostty pastes it itself when
+-- the clipboard holds text; with an image-only clipboard it passes the key on
+-- (`performable:` binding, for Hermes TUI image paste) — nvim would type
+-- "<S-Insert>", so drop it.
+map({ "n", "i", "c", "x", "t" }, "<S-Insert>", "<Nop>", { desc = "Ignore Image-only Paste" })

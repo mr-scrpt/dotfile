@@ -28,12 +28,18 @@ cursor-style-blink = false
 shell-integration-features = no-cursor,ssh-env
 
 # Keyboard bindings
-keybind = shift+insert=paste_from_clipboard
+# performable: = paste only when the clipboard has text. With an image-only
+# clipboard Shift+Insert (Hyprland SUPER+V) is passed to the app instead of being
+# swallowed, so Hermes TUI can attach the image (local patch tui-linux-paste).
+keybind = performable:shift+insert=paste_from_clipboard
 keybind = control+insert=copy_to_clipboard
 # Send Shift+Enter as CSI-u so TUIs can distinguish it from Enter.
 keybind = shift+enter=csi:13;2u
 # Legacy encoding sends Alt+Shift+Enter the same as Alt+Enter; send CSI-u so tmux can match M-S-Enter.
 keybind = alt+shift+enter=csi:13;4u
+# Ghostty's default ctrl+enter = toggle_fullscreen swallows the key; Claude Code needs it
+# (chat:sendNow). Window fullscreen stays on Hyprland's own bind.
+keybind = ctrl+enter=csi:13;5u
 keybind = super+control+shift+alt+arrow_down=resize_split:down,100
 keybind = super+control+shift+alt+arrow_up=resize_split:up,100
 keybind = super+control+shift+alt+arrow_left=resize_split:left,100

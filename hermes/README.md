@@ -27,6 +27,9 @@ run the TUI paste handler, which attaches a clipboard image as `[[ Image N ]]` a
 text as before. Stock TUI matched only the raw `\x16`, but Ghostty (modifyOtherKeys) sends
 Ctrl+V as `CSI 27;5;118~` and Shift+Insert carried no image, so an image never arrived
 (upstream PR NousResearch/hermes-agent#88193 covers Ctrl+V only).
+Shift+Insert also needs `keybind = performable:shift+insert=paste_from_clipboard` in the
+ghostty config (package `ghostty`): without `performable:` ghostty swallows the key even
+when the clipboard has no text. nvim maps `<S-Insert>` to `<Nop>` for the same case.
 
 `hermes update` carries the edit through its autostash. If it reports a conflict or the
 behaviour is gone: `~/.hermes/patches/apply.sh` (idempotent; the TUI rebuilds `ui-tui/dist`
