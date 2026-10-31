@@ -13,6 +13,18 @@ Bundled Hermes skills stay in `~/.hermes/skills/` unmanaged; only our own live h
 |--------------------------------------------|----------------------------------------------------------------------|
 | plugins/shopping/                          | `shop_*` tools + `/shop` + CLI over `~/shopping` research sessions   |
 | skills/research/shopping-research/         | workflow skill the agent follows when the user shops for goods in UA |
+| patches/*.patch + patches/apply.sh         | local edits to the Hermes checkout, re-applied after `hermes update` |
+
+## Local patches (patches/)
+
+`tui-linux-copy.patch` (TUI, `display.interface: tui`): copy-on-select on Linux — mouse
+selection goes to the clipboard on release, like ghostty's `copy-on-select = clipboard`
+(upstream keeps it macOS-only; PR NousResearch/hermes-agent#94938) — and Ctrl+Insert copies
+the selection, never interrupts (Hyprland SUPER+C sends Ctrl+Insert to terminals).
+
+`hermes update` carries the edit through its autostash. If it reports a conflict or the
+behaviour is gone: `~/.hermes/patches/apply.sh` (idempotent; the TUI rebuilds `ui-tui/dist`
+on its next launch). Drop a patch once upstream merges the change.
 
 ## Plugin layering (plugins/shopping)
 

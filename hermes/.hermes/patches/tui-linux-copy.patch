@@ -1,0 +1,41 @@
+diff --git i/ui-tui/src/app/useInputHandlers.ts w/ui-tui/src/app/useInputHandlers.ts
+index 9b7abb257d..539518b8f4 100644
+--- i/ui-tui/src/app/useInputHandlers.ts
++++ w/ui-tui/src/app/useInputHandlers.ts
+@@ -605,6 +605,18 @@ export function useInputHandlers(ctx: InputHandlerContext): InputHandlerResult {
+       }
+     }
+ 
++    // Local patch (dotfile hermes/.hermes/patches/tui-linux-copy.patch): Ctrl+Insert
++    // copies, never interrupts. Hyprland's SUPER+C sends Ctrl+Insert to terminals.
++    if (key.ctrl && event.keypress.name === 'insert') {
++      if (terminal.hasSelection) {
++        return copySelection()
++      }
++
++      handleInputSelectionClipboard(getInputSelection(), 'copy')
++
++      return
++    }
++
+     if (isCopyShortcut(key, ch)) {
+       if (terminal.hasSelection) {
+         return copySelection()
+diff --git i/ui-tui/src/app/useMainApp.ts w/ui-tui/src/app/useMainApp.ts
+index b3c6600dcb..170407342c 100644
+--- i/ui-tui/src/app/useMainApp.ts
++++ w/ui-tui/src/app/useMainApp.ts
+@@ -287,11 +287,9 @@ export function useMainApp(gw: GatewayClient) {
+   // Subscribe directly via the ink selection bus (not useSyncExternalStore)
+   // so React doesn't re-render MainApp on every drag-move tick. The version
+   // ref de-dupes against re-entrant notifications.
++  // Local patch (dotfile hermes/.hermes/patches/tui-linux-copy.patch): copy-on-select
++  // on every platform, like ghostty's copy-on-select (upstream PR #94938).
+   useEffect(() => {
+-    if (!isMac) {
+-      return
+-    }
+-
+     return selection.subscribe(() => {
+       if (!selection.hasSelection()) {
+         return
