@@ -1,0 +1,16 @@
+[Unit]
+Description=iPhone webcam receiver (Moblin WHIP/WebRTC over Wi-Fi -> /dev/video10 "iPhone")
+Documentation=file://%h/Hellkitchen/dotfile/bin/.local/bin/iphone-webcam
+# Owns the camera for the whole session: Meet sees "iPhone" before the phone
+# streams. Phone: Moblin stream "PC webcam WebRTC" -> «В эфир!».
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 %h/.local/bin/iphone-webcam
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

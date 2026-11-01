@@ -1,0 +1,271 @@
+#!/usr/bin/env python3
+"""iPhone webcam receiver: Moblin WHIP (WebRTC) over Wi-Fi -> /dev/video10.
+
+Runs for the whole desktop session (systemd user unit iphone-webcam.service):
+- owns the v4l2loopback camera ("iPhone") from start to stop, so Chromium/Meet
+  always lists it, before the phone streams and across phone reconnects;
+- serves WHIP at http://0.0.0.0:8190/whip/endpoint (Moblin URL
+  whip://<pc>:8190/whip/endpoint); each «В эфир!» is one session, after which
+  a fresh listener is created;
+- without phone frames it repeats the last frame for HOLD_S, then shows black.
+
+Latency path per frame: RTP jitterbuffer (30 ms) -> single-thread H.264 decode
+-> scale to 1280x720 I420 -> appsink -> appsrc -> v4l2sink (sync=false).
+Firewall (ufw, LAN only): TCP 8190 (WHIP HTTP), UDP 50000-50100 (ICE/media).
+No STUN: on a LAN it only adds ~2 s of candidate gathering per connect.
+"""
+import ctypes
+import os
+import subprocess
+import time
+
+# NVDEC outranks avdec and buffers frames; frame-threaded avdec does too.
+os.environ.setdefault("GST_PLUGIN_FEATURE_RANK",
+                      "nvh264dec:NONE,nvh265dec:NONE,nvh264sldec:NONE,nvh265sldec:NONE")
+
+import gi  # noqa: E402
+
+gi.require_version("Gst", "1.0")
+from gi.repository import GLib, Gst  # noqa: E402
+
+PORT = int(os.environ.get("IPHONE_CAM_WHIP_PORT", "8190"))
+DEVICE = os.environ.get("IPHONE_CAM_DEVICE", "/dev/video10")
+JITTER_MS = int(os.environ.get("IPHONE_CAM_JITTER_MS", "30"))
+ICE_PORTS = (50000, 50100)
+W, H, FPS = 1280, 720, 30
+IDLE_TICK_MS = 200      # idle frame rate 5 fps keeps readers fed between sessions
+STALL_S = 0.4           # no phone frame for this long -> start idle frames
+HOLD_S = 3.0            # repeat the last phone frame this long, then black
+DEAD_S = 5.0            # connected but silent this long (phone lost Wi-Fi, no
+                        # DELETE) -> drop the session so Moblin's retry gets in
+CAPS = f"video/x-raw,format=I420,width={W},height={H},framerate={FPS}/1,pixel-aspect-ratio=1/1"
+BLACK = bytes([16]) * (W * H) + bytes([128]) * (W * H // 2)
+_gobject = ctypes.CDLL("libgobject-2.0.so.0")
+
+
+def log(msg):
+    print(msg, flush=True)
+
+
+def quiet_teardown_noise():
+    """whipserversrc disposes its per-session bins while PAUSED and libnice
+    warns about the closed stream: harmless, but a screenful per session."""
+    noise = ("Trying to dispose element", "Could not find component")
+
+    def handler(domain, level, message, _data):
+        if not any(n in message for n in noise):
+            log(f"{domain}: {message}")
+
+    for domain in ("GStreamer", "libnice"):
+        GLib.log_set_handler(domain, GLib.LogLevelFlags.LEVEL_CRITICAL
+                             | GLib.LogLevelFlags.LEVEL_WARNING, handler, None)
+
+
+def reset_loopback():
+    """keep_format=1 (left by DroidCam/the SRT receiver) makes the loopback
+    advertise capture-only and v4l2sink refuses it. Reset only when idle."""
+    if subprocess.run(["fuser", "-s", DEVICE]).returncode != 0:
+        subprocess.run(["v4l2-ctl", "-d", DEVICE, "-c", "sustain_framerate=0",
+                        "-c", "keep_format=0"], check=False)
+
+
+def pin_ice_ports(webrtcbin):
+    """Keep ICE/media UDP inside ICE_PORTS (the ufw rule). Done with plain
+    GObject calls: fetching the agent via element.get_property() makes pygobject
+    drop a reference it does not own, freeing the agent under webrtcbin, and the
+    process segfaults when a session ends."""
+    get_ptr = ctypes.pythonapi.PyCapsule_GetPointer
+    get_ptr.restype, get_ptr.argtypes = ctypes.c_void_p, [ctypes.py_object, ctypes.c_char_p]
+    bin_ptr = ctypes.c_void_p(get_ptr(webrtcbin.__gpointer__, None))
+    ice = ctypes.c_void_p()
+    _gobject.g_object_get(bin_ptr, b"ice-agent", ctypes.byref(ice), None)  # +1 ref
+    _gobject.g_object_set(ice, b"min-rtp-port", ctypes.c_uint(ICE_PORTS[0]),
+                          b"max-rtp-port", ctypes.c_uint(ICE_PORTS[1]), None)
+    _gobject.g_object_unref(ice)
+
+
+def make(factory, **props):
+    el = Gst.ElementFactory.make(factory)
+    if el is None:
+        raise SystemExit(f"GStreamer element missing: {factory}")
+    for key, value in props.items():
+        el.set_property(key.rstrip("_").replace("_", "-"), value)
+    return el
+
+
+class Output:
+    """Persistent writer into the loopback camera."""
+
+    def __init__(self):
+        self.pipeline = Gst.Pipeline.new("out")
+        self.src = make("appsrc", is_live=True, format=Gst.Format.TIME, do_timestamp=True,
+                        caps=Gst.Caps.from_string(CAPS), block=False, max_bytes=W * H * 3)
+        sink = make("v4l2sink", device=DEVICE, sync=False, async_=False, qos=False)
+        self.pipeline.add(self.src)
+        self.pipeline.add(sink)
+        self.src.link(sink)
+        self.last = None            # last phone frame (Gst.Buffer)
+        self.last_t = 0.0           # monotonic time of the last phone frame
+        self.frames = 0
+
+    def push(self, buf):
+        out = buf.copy_deep()
+        out.pts = out.dts = out.duration = Gst.CLOCK_TIME_NONE
+        self.src.emit("push-buffer", out)
+
+    def phone_frame(self, buf):
+        self.last, self.last_t = buf, time.monotonic()
+        self.frames += 1
+        self.push(buf)
+
+    def idle_tick(self):
+        idle = time.monotonic() - self.last_t
+        if idle > STALL_S:
+            if self.last is not None and idle < HOLD_S:
+                self.push(self.last)
+            else:
+                self.last = None
+                self.src.emit("push-buffer", Gst.Buffer.new_wrapped(BLACK))
+        return True
+
+
+class Session:
+    """One WHIP listener; lives until its phone session ends."""
+
+    def __init__(self, output, on_end):
+        self.output, self.on_end = output, on_end
+        self.ended = False
+        self.started = None
+        self.pipeline = Gst.Pipeline.new("whip")
+        src = make("whipserversrc", stun_server=None)
+        src.get_property("signaller").set_property("host-addr", f"http://0.0.0.0:{PORT}/")
+        self.pipeline.add(src)
+        self.pipeline.connect("deep-element-added", self.on_deep_element_added)
+        src.connect("pad-added", self.on_pad_added)
+        src.connect("pad-removed", self.on_pad_removed)
+        bus = self.pipeline.get_bus()
+        bus.add_signal_watch()
+        bus.connect("message", self.on_bus)
+
+    def start(self):
+        self.pipeline.set_state(Gst.State.PLAYING)
+
+    def stop(self):
+        self.pipeline.get_bus().remove_signal_watch()
+        self.pipeline.set_state(Gst.State.NULL)
+
+    def on_deep_element_added(self, _bin, _sub, element):
+        factory = element.get_factory()
+        name = factory.get_name() if factory else ""
+        if name == "webrtcbin":
+            element.set_property("latency", JITTER_MS)
+            pin_ice_ports(element)
+        elif name == "rtpjitterbuffer":
+            element.set_property("latency", JITTER_MS)
+        elif name.startswith("avdec_h26"):
+            element.set_property("max-threads", 1)
+
+    def on_pad_added(self, _src, pad):
+        if pad.get_name().startswith("video"):
+            sink = make("appsink", emit_signals=True, sync=False, max_buffers=1, drop=True)
+            sink.connect("new-sample", self.on_sample)
+            chain = [make("queue", leaky=2, max_size_buffers=1, max_size_bytes=0, max_size_time=0),
+                     make("videoconvert"), make("videoscale", add_borders=True),
+                     make("capsfilter", caps=Gst.Caps.from_string(
+                         f"video/x-raw,format=I420,width={W},height={H},pixel-aspect-ratio=1/1")),
+                     sink]
+            self.started = time.monotonic()
+            self.output.frames = 0
+            self.output.last_t = self.started
+            GLib.timeout_add_seconds(1, self.watchdog)
+            log("phone connected")
+        else:
+            chain = [make("fakesink", sync=False, async_=False)]
+        for el in chain:
+            self.pipeline.add(el)
+        for a, b in zip(chain, chain[1:]):
+            a.link(b)
+        for el in chain:
+            el.sync_state_with_parent()
+        pad.link(chain[0].get_static_pad("sink"))
+
+    def on_sample(self, sink):
+        sample = sink.emit("pull-sample")
+        if sample is not None:
+            self.output.phone_frame(sample.get_buffer())
+        return Gst.FlowReturn.OK
+
+    def watchdog(self):
+        if self.ended:
+            return False
+        if time.monotonic() - self.output.last_t > DEAD_S:
+            self.end("phone silent")
+            return False
+        return True
+
+    def on_pad_removed(self, _src, pad):
+        if pad.get_name().startswith("video"):
+            self.end("phone disconnected")
+
+    def on_bus(self, _bus, msg):
+        if msg.type == Gst.MessageType.ERROR:
+            err, dbg = msg.parse_error()
+            self.end(f"error: {err.message} [{msg.src.get_name()}] {(dbg or '')[-200:]}")
+        elif msg.type == Gst.MessageType.EOS:
+            self.end("EOS")
+        return True
+
+    def end(self, why):
+        if self.ended:
+            return
+        self.ended = True
+        if self.started is not None:
+            secs = time.monotonic() - self.started
+            log(f"{why}: {secs:.0f} s, {self.output.frames} frames "
+                f"({self.output.frames / max(secs, 0.001):.1f} fps)")
+        else:
+            log(why)
+        GLib.idle_add(self.on_end, self)
+
+
+def main():
+    reset_loopback()
+    Gst.init(None)
+    if os.environ.get("IPHONE_CAM_QUIET", "1") == "1":
+        quiet_teardown_noise()
+    loop = GLib.MainLoop()
+    output = Output()
+    output.pipeline.set_state(Gst.State.PLAYING)
+    GLib.timeout_add(IDLE_TICK_MS, output.idle_tick)
+
+    def new_session():
+        session = Session(output, restart)
+        session.start()
+        log(f"waiting for the phone on http://0.0.0.0:{PORT}/whip/endpoint")
+        return False
+
+    def restart(old):
+        old.stop()
+        GLib.timeout_add(500, new_session)
+        return False
+
+    def on_out_bus(_bus, msg):
+        if msg.type == Gst.MessageType.ERROR:
+            err, dbg = msg.parse_error()
+            log(f"camera output failed: {err.message} ({dbg})")
+            loop.quit()
+        return True
+
+    bus = output.pipeline.get_bus()
+    bus.add_signal_watch()
+    bus.connect("message", on_out_bus)
+    new_session()
+    try:
+        loop.run()
+    finally:
+        output.pipeline.set_state(Gst.State.NULL)
+    raise SystemExit(1)   # only reached on output failure: let systemd restart us
+
+
+if __name__ == "__main__":
+    main()
