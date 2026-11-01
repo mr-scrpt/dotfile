@@ -31,6 +31,12 @@ Shift+Insert also needs `keybind = performable:shift+insert=paste_from_clipboard
 ghostty config (package `ghostty`): without `performable:` ghostty swallows the key even
 when the clipboard has no text. nvim maps `<S-Insert>` to `<Nop>` for the same case.
 
+`tui-linux-wordkill.patch` (TUI): Ctrl+Backspace deletes a word. Ghostty with
+modifyOtherKeys (and herdr, which re-encodes keys with libghostty) sends Ctrl+Backspace as
+a bare `^H` (0x08) and Backspace as DEL (0x7f); hermes-ink decodes both as backspace
+without ctrl, so it deleted one char. `^H` now counts as the word modifier. Ctrl+Delete
+(`CSI 3;5~`) already worked.
+
 `hermes update` carries the edit through its autostash. If it reports a conflict or the
 behaviour is gone: `~/.hermes/patches/apply.sh` (idempotent; the TUI rebuilds `ui-tui/dist`
 on its next launch). Drop a patch once upstream merges the change.

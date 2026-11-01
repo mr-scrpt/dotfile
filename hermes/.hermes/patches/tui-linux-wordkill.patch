@@ -1,0 +1,17 @@
+diff --git i/ui-tui/src/components/textInput.tsx w/ui-tui/src/components/textInput.tsx
+index aa9d7860d2..766bb4be5e 100644
+--- i/ui-tui/src/components/textInput.tsx
++++ w/ui-tui/src/components/textInput.tsx
+@@ -1463,7 +1463,11 @@ export function TextInput({
+       let c = curRef.current
+       let v = vRef.current
+       const mod = isActionMod(k)
+-      const wordMod = mod || k.meta
++      // Local patch (dotfile hermes/.hermes/patches/tui-linux-wordkill.patch): Ghostty with
++      // modifyOtherKeys (and herdr, which encodes keys with libghostty) sends Ctrl+Backspace as a
++      // bare ^H (0x08) and plain Backspace as DEL (0x7f). The parser decodes both as backspace without
++      // ctrl, so ^H deleted one char. Treat ^H as delete-word (Ctrl+Delete already works).
++      const wordMod = mod || k.meta || (k.backspace && eventRaw === '\b')
+       const actionHome = k.home || (!isMac && mod && inp === 'a') || isMacActionFallback(k, inp, 'a')
+       const actionEnd = k.end || (mod && inp === 'e') || isMacActionFallback(k, inp, 'e')
+       const actionDeleteToStart = (mod && inp === 'u') || isMacActionFallback(k, inp, 'u')
