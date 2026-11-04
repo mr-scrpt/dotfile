@@ -127,7 +127,7 @@
       "fps": 30.0,
       "update_interval_ms": null,
       "rgb": null,
-      "orientation": 270.0,
+      "orientation": 90.0,
       "sensor": null,
       "sensor_source_1": {
         "type": "cpu_usage"
