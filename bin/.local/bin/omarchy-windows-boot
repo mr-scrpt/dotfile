@@ -3,7 +3,7 @@
 # Reboot into Windows once, then come back to Limine/Omarchy on the next boot.
 # Sets the UEFI BootNext variable to the "Windows Boot Manager" firmware entry
 # (looked up by name, so a renumbered entry still works) and hands over to the
-# stock omarchy-system-reboot. Menu: System → Reboot to Windows.
+# stock `omarchy-system reboot`. Menu: System → Reboot to Windows.
 #
 # Writing BootNext needs root. `setup` installs a sudoers rule that allows only
 # `efibootmgr -q --bootnext <windows entry>` / `--delete-bootnext` without a password;
@@ -65,8 +65,19 @@ EOF
   return $rc
 }
 
+reboot() {
+  arm || return 1
+  # Stock reboot (omarchy 4.5+: `omarchy-system reboot`; the old
+  # omarchy-system-reboot binary is gone). If it can't start, disarm BootNext
+  # so a later ordinary reboot doesn't land in Windows, and say so.
+  omarchy-system reboot && return 0
+  efi_root --delete-bootnext
+  notify "Перезагрузка не запустилась" "BootNext сброшен, Windows не выбран"
+  return 1
+}
+
 case "${1:-reboot}" in
-  reboot) arm && exec omarchy-system-reboot ;;
+  reboot) reboot ;;
   arm) arm ;;
   cancel) efi_root --delete-bootnext ;;
   available) [[ -n $(entry) ]] ;;
