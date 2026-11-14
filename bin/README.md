@@ -63,6 +63,9 @@ still takes about 50 ms. Box size: `POKEFETCH_BOX=WxH`.
 | PNG sprites through the kitty graphics protocol (common canvas) | images do not show in herdr panes under Ghostty 1.4.0 (herdr#5985, open) |
 | Scale by whole factors only (1x/2x/3x) | sizes still vary: at the same 65% cap the box is filled from 33% to 100%, median 50% |
 | Smooth (bilinear) scaling | averages neighbouring pixels, so new in-between colours appear at every edge of the pixel art |
+| "Sharp" scaling (integer nearest prescale, then area average) | softer edges than nearest; nearest was chosen after a side-by-side comparison |
+| Larger sources from PokeAPI/sprites: Pokémon HOME 3D renders 512x512, plain or pixelised (sharpen, 32 colours, 1 px outline) | other artwork: a 3D render, often in another pose (Charizard faces the viewer), not the box icon. The box icons are pixel art drawn at 68x56, and no larger version of them exists. The box icons won the side-by-side comparison |
+| Gen 5 Black/White sprites 96x96 (PokeAPI/sprites) | noisy when scaled down to the box; sprites above #649 are fan-made (Smogon) |
 
 **Test.** Run the script in a pty, not through a pipe: fastfetch drops the logo
 when stdout is not a tty.
