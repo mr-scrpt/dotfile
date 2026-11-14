@@ -1,20 +1,29 @@
 #!/usr/bin/env python3
 """fastfetch with a random Pokémon instead of the Omarchy logo.
 
-Every sprite is scaled to the same share of a fixed box and centred in it, so
-neither the Pokémon size nor the info column jumps between terminals.
+The sprites are made from the large Pokémon HOME renders (PokeAPI/sprites,
+512x512), not from small game icons: every render is shrunk once to the size it
+takes in the box, sharpened, reduced to 32 colours and given a 1 px outline.
+All of them fill the same share of a fixed box and are centred in it, so neither
+the Pokémon size nor the info column jumps between terminals.
 Design and measurements: bin/README.md in the dotfile repo.
 
-Usage: pokefetch [fastfetch args...]
+Usage: pokefetch [fastfetch args...]   show the greeting
+       pokefetch --build [--force]     download the renders and build the sprite cache
+
+The cache (~/.cache/pokefetch/<box>-<fill>/NNNN.txt) is built once, by hand or by
+the first greeting in the background; until it exists, plain fastfetch runs.
 Env:   POKEFETCH_BOX=54x26   box in terminal cells (default: Omarchy logo size)
        POKEFETCH_FILL=0.65   share of the box the sprite's larger side fills
-Without pokego, or if no sprite fits, it runs plain fastfetch.
+Needs python-pillow for --build only.
 """
 import os
-import re
-import shutil
+import random
 import subprocess
 import sys
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 BOX_W, BOX_H = (int(v) for v in os.environ.get("POKEFETCH_BOX", "54x26").split("x"))
 FILL = float(os.environ.get("POKEFETCH_FILL", "0.65"))
@@ -22,47 +31,39 @@ FILL = float(os.environ.get("POKEFETCH_FILL", "0.65"))
 # fastfetch counts the left padding inside --logo-width.
 PAD_L, PAD_R, PAD_T = 2, 6, 2
 
-TOKEN = re.compile(r"\x1b\[([0-9;]*)m|(.)", re.S)
-CELL = {" ": "bb", "▀": "fb", "▄": "bf", "█": "ff"}  # (top, bottom) pixel colours
+SOURCE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/home/{}.png"
+SPECIES = range(1, 1026)  # every species HOME has a render for (Gen 1-9)
+CACHE = Path(os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")) / "pokefetch"
+SPRITES = CACHE / f"{BOX_W}x{BOX_H}-{FILL}"
+OUTLINE = (16, 16, 24)
 
 
-def parse(text):
-    """Half-block ANSI art -> trimmed pixel grid of (r, g, b) or None."""
-    rows = []
-    for line in text.rstrip("\n").split("\n"):
-        colour = {"f": None, "b": None}
-        top, bottom = [], []
-        for m in TOKEN.finditer(line):
-            if m.group(1) is None:
-                t, b = CELL[m.group(2)]
-                top.append(colour[t])
-                bottom.append(colour[b])
-                continue
-            p = [int(x) for x in m.group(1).split(";") if x] or [0]
-            i = 0
-            while i < len(p):
-                if p[i] == 0:
-                    colour = {"f": None, "b": None}
-                elif p[i] in (38, 48) and p[i + 1 : i + 2] == [2]:
-                    colour["f" if p[i] == 38 else "b"] = tuple(p[i + 2 : i + 5])
-                    i += 4
-                i += 1
-        rows += [top, bottom]
-    width = max(map(len, rows))
-    rows = [r + [None] * (width - len(r)) for r in rows]
-    ys = [y for y, r in enumerate(rows) if any(r)]
-    xs = [x for x in range(width) if any(r[x] for r in rows)]
-    return [r[xs[0] : xs[-1] + 1] for r in rows[ys[0] : ys[-1] + 1]]
+# --- build: render -> terminal sprite --------------------------------------------------
 
+def pixelise(path):
+    """HOME render -> rows of (r, g, b) or None. Shrink once to the target size,
+    sharpen, 32 colours, hard alpha, 1 px dark outline."""
+    from PIL import Image, ImageFilter
 
-def upscale(px, f):
-    """Nearest neighbour: pixel art stays sharp, no colours get mixed and,
-    with f > 1, no source pixel is dropped (some just get one cell more)."""
-    h, w = len(px), len(px[0])
-    nw, nh = round(w * f), round(h * f)
-    xs = [int((x + 0.5) * w / nw) for x in range(nw)]
-    ys = [int((y + 0.5) * h / nh) for y in range(nh)]
-    return [[px[y][x] for x in xs] for y in ys]
+    im = Image.open(path).convert("RGBA")
+    im = im.crop(im.getbbox())
+    f = min(BOX_W * FILL / im.width, BOX_H * 2 * FILL / im.height)  # 2 px per text row
+    w, h = max(3, round(im.width * f)), max(3, round(im.height * f))
+    im = im.resize((w - 2, h - 2), Image.Resampling.LANCZOS)  # Pillow premultiplies alpha
+    rgb = im.convert("RGB").filter(ImageFilter.UnsharpMask(radius=1, percent=80, threshold=2))
+    rgb = rgb.quantize(colors=32, method=Image.Quantize.MEDIANCUT).convert("RGB")
+    alpha = im.getchannel("A").point(lambda a: 255 if a >= 128 else 0)
+    canvas = Image.new("RGBA", (w, h))
+    canvas.paste(Image.merge("RGBA", (*rgb.split(), alpha)), (1, 1))
+    out = Image.new("RGBA", (w, h), (*OUTLINE, 255))
+    out.putalpha(canvas.getchannel("A").filter(ImageFilter.MaxFilter(3)))
+    out.alpha_composite(canvas)
+    # thin, half-transparent edges (wing tips, smoke) can vanish at the alpha cut:
+    # trim to what is left so the sprite is centred on its visible pixels
+    out = out.crop(out.getbbox())
+    w, h = out.size
+    data = list(out.get_flattened_data() if hasattr(out, "get_flattened_data") else out.getdata())
+    return [[p[:3] if p[3] else None for p in data[y * w:(y + 1) * w]] for y in range(h)]
 
 
 def sgr(fg, bg):
@@ -75,7 +76,7 @@ def sgr(fg, bg):
 
 
 def render(px):
-    """Pixel grid -> half-block ANSI lines (two pixel rows per line)."""
+    """Pixel rows -> half-block ANSI lines (two pixel rows per text line)."""
     if len(px) % 2:
         px = px + [[None] * len(px[0])]
     lines = []
@@ -99,31 +100,49 @@ def render(px):
     return lines
 
 
-def logo():
-    """A random sprite scaled to FILL of the box and centred in it, or None."""
-    box_px_h = BOX_H * 2  # a half-block cell holds two pixel rows
-    for _ in range(5):
-        run = subprocess.run(["pokego", "--random", "1-8", "--no-title"], capture_output=True, text=True)
-        if run.returncode or not run.stdout.strip():
-            continue
-        px = parse(run.stdout)
-        h, w = len(px), len(px[0])
-        if w > BOX_W or h > box_px_h:
-            continue  # kyogre, guzzlord, eternatus: shrinking would drop pixels
-        f = min(BOX_W * FILL / w, box_px_h * FILL / h)
-        if f > 1:
-            px = upscale(px, f)
-        lines = render(px)
-        left = " " * ((BOX_W - len(px[0])) // 2)
-        top = "\n" * ((BOX_H - len(lines)) // 2)
-        return top + "\n".join(left + line for line in lines) + "\n"
-    return None
+def boxed(lines, width):
+    """Centre the sprite in the box; the result is what fastfetch gets as logo."""
+    left = " " * ((BOX_W - width) // 2)
+    top = "\n" * ((BOX_H - len(lines)) // 2)
+    return top + "\n".join(left + line for line in lines) + "\n"
 
 
-def main():
-    args = sys.argv[1:]
-    art = logo() if shutil.which("pokego") else None
-    if art is None:
+def build_one(dex, force):
+    target = SPRITES / f"{dex:04d}.txt"
+    if target.exists() and not force:
+        return
+    src = CACHE / "src" / f"{dex}.png"
+    if not src.exists():
+        tmp = src.with_suffix(".part")
+        urllib.request.urlretrieve(SOURCE.format(dex), tmp)
+        tmp.rename(src)
+    px = pixelise(src)
+    tmp = target.with_suffix(".part")
+    tmp.write_text(boxed(render(px), len(px[0])))
+    tmp.rename(target)
+
+
+def build(force=False):
+    (CACHE / "src").mkdir(parents=True, exist_ok=True)
+    SPRITES.mkdir(parents=True, exist_ok=True)
+    failed = []
+    with ThreadPoolExecutor(8) as pool:
+        futures = {dex: pool.submit(build_one, dex, force) for dex in SPECIES}
+        for dex, fut in futures.items():
+            try:
+                fut.result()
+            except Exception as e:  # network or a broken file: skip, keep the rest
+                failed.append(f"{dex}: {e}")
+    print(f"{len(list(SPRITES.glob('*.txt')))} sprites in {SPRITES}")
+    if failed:
+        print(f"{len(failed)} failed (re-run to retry):", *failed[:5], sep="\n  ")
+    return 1 if failed else 0
+
+
+# --- greeting -----------------------------------------------------------------------
+
+def fastfetch(args, logo=None):
+    if logo is None:
         os.execvp("fastfetch", ["fastfetch", *args])
     cmd = [
         "fastfetch", "--file-raw", "-",
@@ -132,7 +151,32 @@ def main():
         "--logo-padding-top", str(PAD_T),
         *args,
     ]
-    sys.exit(subprocess.run(cmd, input=art, text=True).returncode)
+    sys.exit(subprocess.run(cmd, input=logo, text=True).returncode)
+
+
+def build_in_background():
+    """First run on a machine: build the cache detached, at most one builder."""
+    CACHE.mkdir(parents=True, exist_ok=True)
+    try:
+        os.close(os.open(CACHE / ".building", os.O_CREAT | os.O_EXCL))
+    except FileExistsError:
+        return
+    subprocess.Popen(
+        ["sh", "-c", '"$0" --build >"$1/build.log" 2>&1; rm -f "$1/.building"',
+         os.path.abspath(sys.argv[0]), str(CACHE)],
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        start_new_session=True,
+    )
+
+
+def main():
+    args = sys.argv[1:]
+    if args[:1] == ["--build"]:
+        sys.exit(build(force="--force" in args))
+    sprites = list(SPRITES.glob("*.txt")) if SPRITES.is_dir() else []
+    if len(sprites) < len(SPECIES):
+        build_in_background()
+    fastfetch(args, random.choice(sprites).read_text() if sprites else None)
 
 
 if __name__ == "__main__":
