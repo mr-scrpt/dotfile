@@ -1,50 +1,139 @@
-#!/usr/bin/env bash
-# fastfetch with a random Pokémon instead of the Omarchy logo.
-#
-# Sprites from pokego come cropped to their own outline (10x5 .. 58x26 cells),
-# so the info column used to jump with every Pokémon. Here each sprite is
-# centred in a fixed box and fastfetch is told the box size, so the info
-# column and the logo height are the same on every run.
-#
-# Box = size of Omarchy's own logo (~/.config/omarchy/branding/about.txt,
-# 54x26): the info stays where stock fastfetch puts it. 902 of 905 sprites
-# fit; the rest (kyogre, guzzlord, eternatus) are rerolled.
-#
-# Usage: pokefetch [fastfetch args...]   Env: POKEFETCH_BOX=WxH
-# Without pokego it runs plain fastfetch.
+#!/usr/bin/env python3
+"""fastfetch with a random Pokémon instead of the Omarchy logo.
 
-set -o pipefail
+Every sprite is scaled to the same share of a fixed box and centred in it, so
+neither the Pokémon size nor the info column jumps between terminals.
+Design and measurements: bin/README.md in the dotfile repo.
 
-box="${POKEFETCH_BOX:-54x26}"
-box_w="${box%x*}"
-box_h="${box#*x}"
+Usage: pokefetch [fastfetch args...]
+Env:   POKEFETCH_BOX=54x26   box in terminal cells (default: Omarchy logo size)
+       POKEFETCH_FILL=0.65   share of the box the sprite's larger side fills
+Without pokego, or if no sprite fits, it runs plain fastfetch.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+
+BOX_W, BOX_H = (int(v) for v in os.environ.get("POKEFETCH_BOX", "54x26").split("x"))
+FILL = float(os.environ.get("POKEFETCH_FILL", "0.65"))
 # Logo paddings of the stock /etc/fastfetch/config.jsonc, passed explicitly:
-# fastfetch counts the left padding inside --logo-width, so the box can only
-# be fixed if this script knows it.
-pad_l=2 pad_r=6 pad_t=2
+# fastfetch counts the left padding inside --logo-width.
+PAD_L, PAD_R, PAD_T = 2, 6, 2
 
-command -v pokego >/dev/null || exec fastfetch "$@"
+TOKEN = re.compile(r"\x1b\[([0-9;]*)m|(.)", re.S)
+CELL = {" ": "bb", "▀": "fb", "▄": "bf", "█": "ff"}  # (top, bottom) pixel colours
 
-for _ in 1 2 3 4 5; do
-  sprite=$(pokego --random 1-8 --no-title 2>/dev/null) || continue
-  # UTF-8 locale: awk length() must count ▀▄ as one cell, not three bytes.
-  logo=$(printf '%s\n' "$sprite" | LC_ALL=C.UTF-8 awk -v W="$box_w" -v H="$box_h" '
-    { # drop invisible trailing blanks/resets: fastfetch counts every cell
-      sub(/(\033\[[0-9;]*m| )+$/, "")
-      line[NR] = $0
-      v = $0; gsub(/\033\[[0-9;]*m/, "", v); sub(/[ ]+$/, "", v)
-      len[NR] = length(v)
-      if (len[NR] > 0) last = NR
-      if (len[NR] > w) w = len[NR] }
-    END {
-      if (!last || w > W || last > H) exit 1
-      pad = sprintf("%*s", int((W - w) / 2), "")
-      for (i = 0; i < int((H - last) / 2); i++) print ""
-      for (i = 1; i <= last; i++) print pad line[i] "\033[0m"
-    }') && exec fastfetch --file-raw - \
-      --logo-width "$((box_w + pad_l))" --logo-height "$box_h" \
-      --logo-padding-left "$pad_l" --logo-padding-right "$pad_r" --logo-padding-top "$pad_t" \
-      "$@" <<<"$logo"
-done
 
-exec fastfetch "$@"
+def parse(text):
+    """Half-block ANSI art -> trimmed pixel grid of (r, g, b) or None."""
+    rows = []
+    for line in text.rstrip("\n").split("\n"):
+        colour = {"f": None, "b": None}
+        top, bottom = [], []
+        for m in TOKEN.finditer(line):
+            if m.group(1) is None:
+                t, b = CELL[m.group(2)]
+                top.append(colour[t])
+                bottom.append(colour[b])
+                continue
+            p = [int(x) for x in m.group(1).split(";") if x] or [0]
+            i = 0
+            while i < len(p):
+                if p[i] == 0:
+                    colour = {"f": None, "b": None}
+                elif p[i] in (38, 48) and p[i + 1 : i + 2] == [2]:
+                    colour["f" if p[i] == 38 else "b"] = tuple(p[i + 2 : i + 5])
+                    i += 4
+                i += 1
+        rows += [top, bottom]
+    width = max(map(len, rows))
+    rows = [r + [None] * (width - len(r)) for r in rows]
+    ys = [y for y, r in enumerate(rows) if any(r)]
+    xs = [x for x in range(width) if any(r[x] for r in rows)]
+    return [r[xs[0] : xs[-1] + 1] for r in rows[ys[0] : ys[-1] + 1]]
+
+
+def upscale(px, f):
+    """Nearest neighbour: pixel art stays sharp, no colours get mixed and,
+    with f > 1, no source pixel is dropped (some just get one cell more)."""
+    h, w = len(px), len(px[0])
+    nw, nh = round(w * f), round(h * f)
+    xs = [int((x + 0.5) * w / nw) for x in range(nw)]
+    ys = [int((y + 0.5) * h / nh) for y in range(nh)]
+    return [[px[y][x] for x in xs] for y in ys]
+
+
+def sgr(fg, bg):
+    s = "\x1b[0m"
+    if fg:
+        s += "\x1b[38;2;%d;%d;%dm" % fg
+    if bg:
+        s += "\x1b[48;2;%d;%d;%dm" % bg
+    return s
+
+
+def render(px):
+    """Pixel grid -> half-block ANSI lines (two pixel rows per line)."""
+    if len(px) % 2:
+        px = px + [[None] * len(px[0])]
+    lines = []
+    for y in range(0, len(px), 2):
+        out, state = [], None
+        for t, b in zip(px[y], px[y + 1]):
+            if t is None and b is None:
+                want, ch = (None, None), " "
+            elif b is None:
+                want, ch = (t, None), "▀"
+            elif t is None:
+                want, ch = (b, None), "▄"
+            else:
+                want, ch = (t, b), "▀"
+            if want != state:
+                out.append(sgr(*want))
+                state = want
+            out.append(ch)
+        # trailing blanks would count as logo cells in fastfetch
+        lines.append("".join(out).rstrip(" ") + "\x1b[0m")
+    return lines
+
+
+def logo():
+    """A random sprite scaled to FILL of the box and centred in it, or None."""
+    box_px_h = BOX_H * 2  # a half-block cell holds two pixel rows
+    for _ in range(5):
+        run = subprocess.run(["pokego", "--random", "1-8", "--no-title"], capture_output=True, text=True)
+        if run.returncode or not run.stdout.strip():
+            continue
+        px = parse(run.stdout)
+        h, w = len(px), len(px[0])
+        if w > BOX_W or h > box_px_h:
+            continue  # kyogre, guzzlord, eternatus: shrinking would drop pixels
+        f = min(BOX_W * FILL / w, box_px_h * FILL / h)
+        if f > 1:
+            px = upscale(px, f)
+        lines = render(px)
+        left = " " * ((BOX_W - len(px[0])) // 2)
+        top = "\n" * ((BOX_H - len(lines)) // 2)
+        return top + "\n".join(left + line for line in lines) + "\n"
+    return None
+
+
+def main():
+    args = sys.argv[1:]
+    art = logo() if shutil.which("pokego") else None
+    if art is None:
+        os.execvp("fastfetch", ["fastfetch", *args])
+    cmd = [
+        "fastfetch", "--file-raw", "-",
+        "--logo-width", str(BOX_W + PAD_L), "--logo-height", str(BOX_H),
+        "--logo-padding-left", str(PAD_L), "--logo-padding-right", str(PAD_R),
+        "--logo-padding-top", str(PAD_T),
+        *args,
+    ]
+    sys.exit(subprocess.run(cmd, input=art, text=True).returncode)
+
+
+if __name__ == "__main__":
+    main()
