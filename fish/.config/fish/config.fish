@@ -23,4 +23,4 @@ end
 bind -M insert ctrl-backspace backward-kill-word
 bind -M default ctrl-backspace backward-kill-word
 
-fastfetch
+pokefetch

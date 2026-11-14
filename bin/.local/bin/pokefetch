@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# fastfetch with a random Pokémon instead of the Omarchy logo.
+#
+# Sprites from pokego come cropped to their own outline (10x5 .. 58x26 cells),
+# so the info column used to jump with every Pokémon. Here each sprite is
+# centred in a fixed box and fastfetch is told the box size, so the info
+# column and the logo height are the same on every run.
+#
+# Box = size of Omarchy's own logo (~/.config/omarchy/branding/about.txt,
+# 54x26): the info stays where stock fastfetch puts it. 902 of 905 sprites
+# fit; the rest (kyogre, guzzlord, eternatus) are rerolled.
+#
+# Usage: pokefetch [fastfetch args...]   Env: POKEFETCH_BOX=WxH
+# Without pokego it runs plain fastfetch.
+
+set -o pipefail
+
+box="${POKEFETCH_BOX:-54x26}"
+box_w="${box%x*}"
+box_h="${box#*x}"
+# Logo paddings of the stock /etc/fastfetch/config.jsonc, passed explicitly:
+# fastfetch counts the left padding inside --logo-width, so the box can only
+# be fixed if this script knows it.
+pad_l=2 pad_r=6 pad_t=2
+
+command -v pokego >/dev/null || exec fastfetch "$@"
+
+for _ in 1 2 3 4 5; do
+  sprite=$(pokego --random 1-8 --no-title 2>/dev/null) || continue
+  # UTF-8 locale: awk length() must count ▀▄ as one cell, not three bytes.
+  logo=$(printf '%s\n' "$sprite" | LC_ALL=C.UTF-8 awk -v W="$box_w" -v H="$box_h" '
+    { # drop invisible trailing blanks/resets: fastfetch counts every cell
+      sub(/(\033\[[0-9;]*m| )+$/, "")
+      line[NR] = $0
+      v = $0; gsub(/\033\[[0-9;]*m/, "", v); sub(/[ ]+$/, "", v)
+      len[NR] = length(v)
+      if (len[NR] > 0) last = NR
+      if (len[NR] > w) w = len[NR] }
+    END {
+      if (!last || w > W || last > H) exit 1
+      pad = sprintf("%*s", int((W - w) / 2), "")
+      for (i = 0; i < int((H - last) / 2); i++) print ""
+      for (i = 1; i <= last; i++) print pad line[i] "\033[0m"
+    }') && exec fastfetch --file-raw - \
+      --logo-width "$((box_w + pad_l))" --logo-height "$box_h" \
+      --logo-padding-left "$pad_l" --logo-padding-right "$pad_r" --logo-padding-top "$pad_t" \
+      "$@" <<<"$logo"
+done
+
+exec fastfetch "$@"
