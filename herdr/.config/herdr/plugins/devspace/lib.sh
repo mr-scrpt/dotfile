@@ -6,7 +6,19 @@ set -euo pipefail
 HERDR="${HERDR_BIN_PATH:-herdr}"
 DOTFILE_DIR="${DOTFILE_DIR:-$HOME/Hellkitchen/dotfile}"
 CONFIG_DIR="$HOME/.config"
-WORK_DIR="${WORK_DIR:-$HOME/Work}"
+
+# Ручные workspace: "метка=корень". Вкладки создаёт пользователь, новая вкладка
+# (кнопка + / new_tab) открывается в корне, а не в каталоге активной панели.
+MANUAL_SPACES=("dialog=$HOME/dialog" "shopping=$HOME/shopping")
+
+# manual_root <label> -> корень ручного workspace или код 1
+manual_root() {
+  local s
+  for s in "${MANUAL_SPACES[@]}"; do
+    [ "${s%%=*}" = "$1" ] && { echo "${s#*=}"; return 0; }
+  done
+  return 1
+}
 
 # Каталог пользовательского конфига плагина (ignore-список и т.п.).
 # herdr задаёт HERDR_PLUGIN_CONFIG_DIR; для ручного запуска — fallback.
@@ -121,19 +133,6 @@ config_tabs() {
   return 0
 }
 
-# ~/Work — стандартный каталог Omarchy: вкладка на каждый проект + корень
-work_tabs() {
-  [ -d "$WORK_DIR" ] || return 0
-  printf ' work\t%s\n' "$WORK_DIR"
-  local d
-  for d in "$WORK_DIR"/*/; do
-    d="${d%/}"
-    [ -d "$d" ] || continue
-    case "$(basename "$d")" in .*) continue ;; esac
-    printf '%s\t%s\n' "$(basename "$d")" "$d"
-  done
-}
-
 # ---------------------------------------------------------------- sync
 
 # sync_workspace <label> <tabs-fn> [first-tab-cmd...]
@@ -188,7 +187,45 @@ notify_sync() {
 
 sync_dotfile() { sync_workspace "dotfile" dotfile_tabs lazygit; }
 sync_config()  { sync_workspace "config"  config_tabs; }
-sync_work()    { sync_workspace "work"    work_tabs; }
+
+# Ручные workspace: только создать, если нет (одна вкладка в корне). Вкладки не трогаем.
+sync_manual() {
+  local s label root ws_id
+  for s in "${MANUAL_SPACES[@]}"; do
+    label="${s%%=*}"; root="${s#*=}"
+    workspace_exists "$label" && continue
+    mkdir -p "$root"
+    read -r ws_id _ _ <<<"$(create_workspace "$label" "$root" --no-focus)"
+    hj tab rename "$ws_id:t1" "$label" >/dev/null 2>&1 || true
+    log "$label: created"
+  done
+}
+
+# anchor_tab <tab_id>: новая авто-вкладка ручного workspace, открытая не в корне,
+# пересоздаётся в корне. Вкладки с именем, со сплитами и уже в корне не трогаем.
+anchor_tab() {
+  local tab_id="$1" ws_id label root tab cwd
+  ws_id="${tab_id%%:*}"
+  label=$(hj workspace list | jq -r --arg id "$ws_id" \
+    '.result.workspaces[] | select(.workspace_id == $id) | .label')
+  root=$(manual_root "$label") || return 0
+  tab=$(hj tab list --workspace "$ws_id" | jq -c --arg t "$tab_id" \
+    '.result.tabs | to_entries[] | select(.value.tab_id == $t) | .value + {pos: (.key + 1)}')
+  [ -n "$tab" ] || return 0
+  # Авто-имя вкладки = её позиция; имя задано -> вкладку создали намеренно
+  [ "$(jq -r '.label == (.pos | tostring) and .pane_count == 1' <<<"$tab")" = true ] || return 0
+  local pane
+  pane=$(hj pane list --workspace "$ws_id" | jq -c --arg t "$tab_id" '.result.panes[] | select(.tab_id == $t)' | head -n1)
+  # В панели уже агент -> это не свежая вкладка, не трогаем
+  [ "$(jq -r '(.agent // .agent_session) == null' <<<"$pane")" = true ] || return 0
+  cwd=$(jq -r .cwd <<<"$pane")
+  [ "$(realpath -m "$cwd")" = "$(realpath -m "$root")" ] && return 0
+  local focus=--no-focus
+  [ "$(jq -r .focused <<<"$tab")" = true ] && focus=--focus
+  hj tab close "$tab_id" >/dev/null
+  hj tab create --workspace "$ws_id" --cwd "$root" "$focus" >/dev/null
+  log "$label: new tab moved from $cwd to $root"
+}
 
 # ---------------------------------------------------------------- dev workspace (tdev)
 

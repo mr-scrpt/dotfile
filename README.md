@@ -91,7 +91,7 @@ and the system's own files would land in the repo.
 | omarchy | shared | ~/.config/omarchy/                | shell.json (idle, local-llm widget), bar/modules/local-llm.qml, defaults/agent, themed/starship.toml.tpl |
 | bin     | shared | ~/.local/bin/                     | pokefetch (fish greeting: random Pokémon pixelised from the HOME renders, one size, centred in a fixed box instead of the Omarchy logo; design in bin/README.md), hermes-local*, llama-local*, llama-probe, llama-speed, omarchy-big-monitor, omarchy-ua-layout (UA layout on demand: menu Trigger → Toggle → Ukrainian Layout, `omarchy menu summon ua`; flag in XDG_RUNTIME_DIR read by hypr/input.lua, resets on reboot)), omarchy-windows-boot (menu System → Reboot to Windows, `omarchy menu summon windows`: one-shot UEFI BootNext to Windows Boot Manager, next boot is Limine again; passwordless via a sudoers rule from `omarchy-windows-boot setup`) |
 | systemd | shared | ~/.config/systemd/user/           | llama-local.service (llama.cpp server for Hermes)                 |
-| herdr   | shared | ~/.config/herdr/                  | config.toml (prefix ctrl+a) + devspace plugin (dotfile/config/work workspaces, fzf dev picker) |
+| herdr   | shared | ~/.config/herdr/                  | config.toml (prefix ctrl+a) + devspace plugin (preset workspaces dotfile/config/dialog/shopping, fzf dev picker) |
 | hass    | ours | ~/.config/hass/                     | Home Assistant CLI config                                         |
 | proxmox | ours | ~/.config/proxmox/                  | Proxmox API config                                                |
 | ssh     | shared | ~/.ssh/config                     | hosts for the homelab                                             |
