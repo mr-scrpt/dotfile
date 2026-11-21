@@ -1,3 +1,6 @@
 [submodule "homeassistant"]
 	path = homeassistant
 	url = git@github.com:mr-scrpt/homeassistant.git
+[submodule "backgrounds"]
+	path = backgrounds
+	url = git@github.com:mr-scrpt/omarchy-backgrounds.git

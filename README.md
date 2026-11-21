@@ -35,6 +35,7 @@ falls back to the shared-directory rules.
     git clone --recurse-submodules git@github.com:mr-scrpt/dotfile.git ~/Hellkitchen/dotfile
     cd ~/Hellkitchen/dotfile
     stow -t ~ hypr ghostty fish starship git omarchy bin systemd herdr hass proxmox ssh hermes pypr yazi
+    stow -t ~ backgrounds   # private submodule; empty without access, skip then
     rm ~/.config/nvim/lua/config/keymaps.lua && stow --no-folding -t ~ nvim   # + extras line in nvim/README.md
     stow --no-folding -t ~ gsd
     sudo stow -t / system
@@ -109,6 +110,14 @@ It stays private because it maps the house: devices, presence logic, the
 webhook domain. Without access to it, a clone simply leaves the folder empty.
 After committing inside it, pin the new revision here with
 `git add homeassistant && git commit`.
+
+`backgrounds/` is a **private git submodule** too (`mr-scrpt/omarchy-backgrounds`),
+but it IS a stow package (ours entirely): `~/.config/omarchy/backgrounds/<theme>/`,
+the user backgrounds Omarchy lists next to a theme's own — live wallpapers
+(mp4, played by OWE). It is a separate repo because the videos are ~400 MB,
+and private because they come from MoeWalls for personal use. Add a file
+inside it, commit there, then pin it here like `homeassistant`. See
+`backgrounds/README.md`.
 
 ## Rules
 
