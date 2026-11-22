@@ -18,6 +18,7 @@ write into that directory, so only our own files live here, linked one by one.
 | `lua/plugins/bufferline.lua` | no buffer tabs row at the top |
 | `lua/plugins/neo-tree.lua` | explorer as a float: `<leader>e` float, `<leader>E` right panel; in tree `Y` copy-path picker, `l` focus preview, `P` float preview, `o` system open, `R` grug-far in dir, `b` buffers float; size/date/type columns appear as the window widens |
 | `lua/plugins/neo-tree-fav.lua` | own plugin mr-scrpt/neo-tree-fav: `F` in tree toggles a favorite (⭐), `<leader>F` favorites float, Favorites tab in the source bar; lists per project in `~/.local/state/nvim/neo-tree-fav/` |
+| `lua/plugins/neo-tree-missing-file.lua` | neo-tree opens normally when the current file was renamed/moved/deleted outside nvim: the nearest still-existing folder of its path is highlighted, or the project root if nothing is left (stock: "ENOENT" + empty tree, upstream neo-tree#758). Wraps neo-tree's internal `get_path_to_reveal` — see "Checks" |
 | `lua/plugins/markdown.lua` | render-markdown.nvim: rendered headings/tables/code in the buffer, `<leader>um` toggle |
 | `plugin/clipboard.lua` | `y`/`d`/`x`/`p` use vim's registers only; the system clipboard is reached on purpose (keys below, mouse selection) |
 | `plugin/mouse-copy.lua` | releasing a mouse selection (drag, double/triple click) copies it to the clipboard, like herdr/Ghostty (`clipboard=autoselect` is unimplemented, neovim#2325; mapping from `:h faq`) |
@@ -92,3 +93,12 @@ drops its handlers.
 
 `omarchy-nvim-refresh` moves `~/.config/nvim` to a backup, links included —
 run the steps above again after it.
+
+## Checks
+
+After a neo-tree update, the missing-file fix must still be applied (it relies
+on neo-tree's internal `sources.manager.get_path_to_reveal`); this prints `true`:
+
+    nvim --headless "+lua require('lazy').load({ plugins = { 'neo-tree.nvim' } }); io.stdout:write(tostring(require('neo-tree.sources.manager')._missing_file_wrapped), '\n')" +qa
+
+If neo-tree#758 is closed as fixed, delete `lua/plugins/neo-tree-missing-file.lua`.
