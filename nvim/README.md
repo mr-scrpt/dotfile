@@ -23,6 +23,7 @@ write into that directory, so only our own files live here, linked one by one.
 | `plugin/clipboard.lua` | `y`/`d`/`x`/`p` use vim's registers only; the system clipboard is reached on purpose (keys below, mouse selection) |
 | `plugin/mouse-copy.lua` | releasing a mouse selection (drag, double/triple click) copies it to the clipboard, like herdr/Ghostty (`clipboard=autoselect` is unimplemented, neovim#2325; mapping from `:h faq`) |
 | `plugin/numbers.lua` | relative line numbers (Omarchy's `options.lua` turns LazyVim's default off); `<leader>uL` toggles |
+| `plugin/autoformat.lua` | format on save (Omarchy's `options.lua` sets `vim.g.autoformat = false`, LazyVim's default is on): prettier via conform (project's `.prettierrc`, its own `node_modules` prettier first), stylua, shfmt, eslint fixes where an eslint config exists; `<leader>uf` / `<leader>uF` toggle globally / per buffer |
 | `plugin/spell.lua` | `spelllang = en,ru` (LazyVim spell-checks markdown in English only) |
 | `plugin/herdr-resume.lua` | nvim comes back after a herdr restart/reboot with its files and splits: reports `nvim -c 'lua require("persistence").load()'` to herdr as the pane's resume command (herdr ≥ 0.9.2), persistence.nvim (LazyVim core) restores the per-directory session. Only an nvim started from the pane's shell reports; `:q` releases the pane, so a closed nvim stays closed. Shows up as `nvim` in herdr's agent list |
 
