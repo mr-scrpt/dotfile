@@ -85,7 +85,7 @@ and the system's own files would land in the repo.
 | package | kind | target                              | what                                                              |
 |---------|------|-------------------------------------|-------------------------------------------------------------------|
 | hypr    | shared | ~/.config/hypr/                   | bindings.lua — the whole keymap (stock bindings off, see hypr/README.md), input.lua, looknfeel.lua (scrolling width presets), monitors.lua, autostart.lua (starts pypr) |
-| ghostty | shared | ~/.config/ghostty/config          | font size, fish as the terminal's shell, copy-on-select to the clipboard                           |
+| ghostty | shared | ~/.config/ghostty/config, shaders/ | font size, fish as the terminal's shell, copy-on-select to the clipboard, cursor trail + mode-switch pulse shaders (cost: redraw loop while focused, see the config comment) |
 | fish    | ours | ~/.config/fish/                     | interactive shell (login shell stays bash): eza/zoxide nav, fzf.fish, atuin on Ctrl+R, herdr layouts, ssh reconnect wrapper |
 | git     | shared | ~/.config/git/config              | user name / email                                                 |
 | starship| shared | ~/.config/starship.toml           | symlink into the active theme's rendered starship.toml (see omarchy/themed) |

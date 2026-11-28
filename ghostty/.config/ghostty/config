@@ -23,6 +23,15 @@ gtk-toolbar-style = flat
 cursor-style = "block"
 cursor-style-blink = false
 
+# Cursor animation: comet trail on jumps + a pulse when the cursor changes shape
+# (vim mode switch). From sahaj-b/cursor-shaders @9ad9158 (MIT, see shaders/LICENSE).
+# Cost: with any custom shader Ghostty redraws the focused surface every 8 ms even
+# when idle (no cooldown upstream, ghostty discussion #8818). Measured idle, one
+# focused window: 4K +5% GPU, +9 W, ~15% of one CPU core; unfocused costs nothing.
+# Comment both lines out to drop it; ~/Work/ghostty-cursor-shader/ has the numbers.
+custom-shader = shaders/cursor_tail.glsl
+custom-shader = shaders/sonic_boom_cursor.glsl
+
 # Cursor styling + SSH session terminfo
 # (all shell integration options must be passed together)
 shell-integration-features = no-cursor,ssh-env
