@@ -24,7 +24,7 @@ write into that directory, so only our own files live here, linked one by one.
 | `plugin/mouse-copy.lua` | releasing a mouse selection (drag, double/triple click) copies it to the clipboard, like herdr/Ghostty (`clipboard=autoselect` is unimplemented, neovim#2325; mapping from `:h faq`) |
 | `plugin/numbers.lua` | relative line numbers (Omarchy's `options.lua` turns LazyVim's default off); `<leader>uL` toggles |
 | `plugin/autoformat.lua` | format on save (Omarchy's `options.lua` sets `vim.g.autoformat = false`, LazyVim's default is on): prettier via conform (project's `.prettierrc`, its own `node_modules` prettier first), stylua, shfmt, eslint fixes where an eslint config exists; `<leader>uf` / `<leader>uF` toggle globally / per buffer |
-| `plugin/spell.lua` | `spelllang = en,ru` (LazyVim spell-checks markdown in English only) |
+| `plugin/spell.lua` | `spelllang = en,ru,uk` (LazyVim spell-checks markdown in English only). Russian from Vim's mirror; Ukrainian built by `nvim-spell-uk` (package `bin`) from the current brown-uk dictionary, because Vim's `uk.utf-8.spl` (2019) lacks everyday words (налаштування, застосунок, вебсайт) and the ʼ/’ apostrophe |
 | `plugin/herdr-resume.lua` | nvim comes back after a herdr restart/reboot with its files and splits: reports `nvim -c 'lua require("persistence").load()'` to herdr as the pane's resume command (herdr ≥ 0.9.2), persistence.nvim (LazyVim core) restores the per-directory session. Only an nvim started from the pane's shell reports; `:q` releases the pane, so a closed nvim stays closed. Shows up as `nvim` in herdr's agent list |
 
 ## Keys (ours, on top of LazyVim)
@@ -88,6 +88,7 @@ and LazyVim's TS keys (`gD` source definition, `gR` file references, `<leader>cM
     stow --no-folding -t ~ nvim
     jq --indent 2 '.extras = (.extras + ["lazyvim.plugins.extras.editor.neo-tree","lazyvim.plugins.extras.lang.typescript","lazyvim.plugins.extras.linting.eslint","lazyvim.plugins.extras.formatting.prettier"] | unique)' ~/.config/nvim/lazyvim.json > /tmp/lazyvim.json && mv /tmp/lazyvim.json ~/.config/nvim/lazyvim.json
     nvim --headless -u NONE +'lua require("nvim.spellfile").config({confirm=false}); require("nvim.spellfile").get("ru")' +'sleep 20' +qa
+    nvim-spell-uk   # Ukrainian spell file from brown-uk (package bin); re-run to pick up a new release
 
 Configure through `opts`/`keys` only; a `config` field replaces LazyVim's and
 drops its handlers.

@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Build nvim's Ukrainian spell file from the current brown-uk dictionary.
+
+nvim downloads uk.utf-8.spl from Vim's mirror (ftp.nluug.nl), built in 2019 from
+an old OpenOffice dictionary: it lacks everyday words (налаштування, застосунок,
+вебсайт, смартфон). brown-uk/dict_uk is the maintained Ukrainian dictionary
+(the one LibreOffice and Firefox ship). Its hunspell files spell the apostrophe
+as ' and map ʼ/’ to it with ICONV, which nvim's mkspell ignores, so every word
+is also added with ʼ and ’, and those are declared word characters (MIDWORD).
+
+Usage: nvim-spell-uk [--force]
+Writes ~/.local/share/nvim/site/spell/uk.utf-8.spl (nvim finds it via
+'runtimepath'); skips the build when that release is already installed.
+Needs nvim and network access (GitHub API).
+"""
+import io
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import urllib.request
+import zipfile
+from pathlib import Path
+
+REPO = "brown-uk/dict_uk"
+DATA = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share"))
+SPELL_DIR = DATA / "nvim/site/spell"
+TARGET = SPELL_DIR / "uk.utf-8.spl"
+STAMP = SPELL_DIR / "uk.utf-8.spl.release"
+APOSTROPHES = ("ʼ", "’")  # U+02BC (official), U+2019 (typographic)
+
+
+def fetch(url: str) -> bytes:
+    req = urllib.request.Request(url, headers={"User-Agent": "nvim-spell-uk"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return r.read()
+
+
+def latest_release() -> tuple[str, str]:
+    rel = json.loads(fetch(f"https://api.github.com/repos/{REPO}/releases/latest"))
+    for a in rel["assets"]:
+        name = a["name"]
+        if name.startswith("hunspell-uk_UA_") and name.endswith(".zip") and "nolat" not in name:
+            return rel["tag_name"], a["browser_download_url"]
+    sys.exit(f"nvim-spell-uk: no hunspell zip in {REPO} {rel['tag_name']}")
+
+
+def with_apostrophes(dic: str) -> str:
+    lines = dic.splitlines()
+    words = lines[1:]
+    extra = []
+    for w in words:
+        if "'" in w:
+            stem, sep, flags = w.partition("/")
+            extra += [stem.replace("'", a) + sep + flags for a in APOSTROPHES]
+    return "\n".join([str(len(words) + len(extra))] + words + extra) + "\n"
+
+
+def main() -> None:
+    force = "--force" in sys.argv[1:]
+    tag, url = latest_release()
+    if not force and TARGET.exists() and STAMP.exists() and STAMP.read_text().strip() == tag:
+        print(f"nvim-spell-uk: {tag} is already installed ({TARGET})")
+        return
+    print(f"nvim-spell-uk: building from {REPO} {tag}")
+    z = zipfile.ZipFile(io.BytesIO(fetch(url)))
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "uk.dic").write_text(with_apostrophes(z.read("uk_UA.dic").decode("utf-8")), encoding="utf-8")
+        aff = z.read("uk_UA.aff").decode("utf-8")
+        (t / "uk.aff").write_text(aff + "\nMIDWORD '" + "".join(APOSTROPHES) + "-\n", encoding="utf-8")
+        subprocess.run(
+            ["nvim", "--headless", "-u", "NONE", "-c", "set encoding=utf-8",
+             "-c", f"mkspell! {t}/out {t}/uk", "-c", "qa!"],
+            check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        )
+        built = t / "out.utf-8.spl"
+        if not built.exists():
+            sys.exit("nvim-spell-uk: mkspell produced no file")
+        SPELL_DIR.mkdir(parents=True, exist_ok=True)
+        tmp_target = TARGET.with_suffix(".spl.new")
+        shutil.copyfile(built, tmp_target)  # /tmp is another filesystem
+        tmp_target.replace(TARGET)
+    (SPELL_DIR / "uk.utf-8.sug").unlink(missing_ok=True)  # would belong to the old .spl
+    STAMP.write_text(tag + "\n")
+    print(f"nvim-spell-uk: installed {TARGET} ({tag})")
+
+
+if __name__ == "__main__":
+    main()
