@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Signal
+Comment=Signal - Private Messenger
+Comment[de]=Signal - Sicherer Messenger
+Icon=signal-desktop
+# Override of /usr/share/applications/signal.desktop (package signal in the dotfile repo).
+# Signal takes its spell-check languages from the system locale list and has no setting for it;
+# LANGUAGE adds Russian and Ukrainian dictionaries, en_US stays first so the UI stays English.
+Exec=env LANGUAGE=en_US:ru_RU:uk_UA signal-desktop -- %u
+Terminal=false
+Categories=Network;InstantMessaging;
+StartupWMClass=signal
+MimeType=x-scheme-handler/sgnl;x-scheme-handler/signalcaptcha;
+Keywords=sgnl;chat;im;messaging;messenger;security;privat;
+X-GNOME-UsesNotifications=true
