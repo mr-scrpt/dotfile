@@ -1,12 +1,14 @@
 #!/bin/bash
 
-# Turn the big monitor (DP-1, AORUS FO48U) on or off.
+# Turn the big monitor (AORUS FO48U) on or off.
+# The monitor is matched by EDID description, not connector (see monitors.lua).
 # State lives in XDG_RUNTIME_DIR, so it resets to "off" on every reboot.
 # ~/.config/hypr/monitors.lua reads the same flag on every Hyprland reload:
-# with the flag set, workspaces 1-5 stay on the small monitor and 6-10 are
-# bound to the big one; without it every workspace lives on the small monitor.
+# with the flag set, workspaces 1-5 stay on the main monitor and 6-10 are
+# bound to the big one; without it every workspace lives on the main monitor.
 
-OUTPUT="DP-1"
+OUTPUT="desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO48U"
+LABEL="AORUS FO48U"
 FLAG="${XDG_RUNTIME_DIR:-/tmp}/omarchy-big-monitor-enabled"
 
 is_on() { [[ -e $FLAG ]]; }
@@ -29,13 +31,13 @@ on() {
   apply
   hyprctl dispatch "hl.dsp.dpms({ action = \"enable\", monitor = \"$OUTPUT\" })" >/dev/null 2>&1 || true
   place_workspaces
-  omarchy-notification-send -g 󰍹 "Big monitor enabled" "$OUTPUT"
+  omarchy-notification-send -g 󰍹 "Big monitor enabled" "$LABEL"
 }
 
 off() {
   rm -f "$FLAG"
   apply
-  omarchy-notification-send -g 󰶐 "Big monitor disabled" "$OUTPUT"
+  omarchy-notification-send -g 󰶐 "Big monitor disabled" "$LABEL"
 }
 
 status() {

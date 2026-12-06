@@ -4,18 +4,19 @@
   "name": "Big monitor",
   "version": "1.0.0",
   "author": "mr",
-  "description": "Turns the big DP-1 monitor on and off",
+  "description": "Turns the big AORUS FO48U monitor on and off",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "Widget.qml" },
   "barWidget": {
     "displayName": "Big monitor",
-    "description": "Turns the big DP-1 monitor on and off",
+    "description": "Turns the big AORUS FO48U monitor on and off",
     "category": "System",
     "allowMultiple": false,
     "defaultSection": "right",
-    "defaults": { "output": "DP-1" },
+    "defaults": { "match": "GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO48U", "label": "AORUS FO48U" },
     "schema": [
-      { "key": "output", "type": "string", "label": "Output name" }
+      { "key": "match", "type": "string", "label": "Monitor description prefix" },
+      { "key": "label", "type": "string", "label": "Tooltip name" }
     ]
   }
 }

@@ -4,18 +4,21 @@ import qs.Commons
 import qs.Ui
 
 // Bar toggle for the big monitor. State is read live from Hyprland
-// (a disabled output is absent from Hyprland.monitors), the click runs
+// (a disabled output is absent from Hyprland.monitors); the monitor is found
+// by EDID description prefix, not connector, so cable swaps don't matter.
+// The click runs
 // ~/.local/bin/omarchy-big-monitor which flips the flag and reloads Hyprland.
 BarWidget {
   id: root
   moduleName: "mr.big-monitor"
 
-  readonly property string output: String(setting("output", "DP-1"))
+  readonly property string match: String(setting("match", "GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO48U"))
+  readonly property string label: String(setting("label", "AORUS FO48U"))
 
   readonly property bool monitorOn: {
     var list = Hyprland.monitors ? Hyprland.monitors.values : []
     for (var i = 0; i < list.length; i++) {
-      if (list[i] && list[i].name === root.output) return true
+      if (list[i] && String(list[i].description).indexOf(root.match) === 0) return true
     }
     return false
   }
@@ -33,8 +36,8 @@ BarWidget {
     useActiveColor: false
     dimmed: !root.monitorOn
     tooltipText: root.monitorOn
-      ? "Big monitor (" + root.output + ") is on — click to turn off"
-      : "Big monitor (" + root.output + ") is off — click to turn on"
+      ? "Big monitor (" + root.label + ") is on — click to turn off"
+      : "Big monitor (" + root.label + ") is off — click to turn on"
     onPressed: if (root.bar) root.bar.run("omarchy-big-monitor toggle")
   }
 }
