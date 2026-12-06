@@ -3,9 +3,10 @@
 # Turn the big monitor (AORUS FO48U) on or off.
 # The monitor is matched by EDID description, not connector (see monitors.lua).
 # State lives in XDG_RUNTIME_DIR, so it resets to "off" on every reboot.
-# ~/.config/hypr/monitors.lua reads the same flag on every Hyprland reload:
-# with the flag set, workspaces 1-5 stay on the main monitor and 6-10 are
-# bound to the big one; without it every workspace lives on the main monitor.
+# ~/.config/hypr/monitors.lua reads the same flag on every Hyprland reload.
+# Workspaces are per monitor (Omarchy monitor-workspaces.lua): the big monitor
+# gets its own 1-10, and when it goes off Omarchy moves its workspaces with
+# windows onto the main one and brings them back when it returns.
 
 OUTPUT="desc:GIGA-BYTE TECHNOLOGY CO. LTD. AORUS FO48U"
 LABEL="AORUS FO48U"
@@ -17,20 +18,10 @@ apply() {
   hyprctl reload >/dev/null
 }
 
-# Workspace rules only bind *new* workspaces; existing 6-10 must be moved.
-# Dispatchers are Lua expressions since Hyprland 0.56.
-place_workspaces() {
-  local ws
-  for ws in $(hyprctl workspaces -j | jq -r '.[].id | select(. >= 6)'); do
-    hyprctl dispatch "hl.dsp.workspace.move({ workspace = \"$ws\", monitor = \"$OUTPUT\" })" >/dev/null 2>&1 || true
-  done
-}
-
 on() {
   touch "$FLAG"
   apply
   hyprctl dispatch "hl.dsp.dpms({ action = \"enable\", monitor = \"$OUTPUT\" })" >/dev/null 2>&1 || true
-  place_workspaces
   omarchy-notification-send -g 󰍹 "Big monitor enabled" "$LABEL"
 }
 

@@ -22,8 +22,11 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy
 -- `omarchy-big-monitor on|off|toggle`. The flag lives in XDG_RUNTIME_DIR, so
 -- every reboot starts with it off.
 --
--- Workspaces: with one monitor everything lives on the main one; with the big
--- one on, workspaces 1-5 stay on the main monitor and 6-10 go to the big one.
+-- Workspaces are per monitor (Omarchy default/hypr/monitor-workspaces.lua): each
+-- physical monitor owns a block of ten ids, recorded in
+-- ~/.local/state/omarchy/monitor-workspaces, and SUPER + digit picks a slot in
+-- the focused monitor's block. No workspace rules here: binding numbers to a
+-- monitor would fight that module.
 -- Keep `big` in sync with OUTPUT in ~/.local/bin/omarchy-big-monitor.
 local main = "desc:ASUSTek COMPUTER INC PA279CDV"
 local main_mode = { mode = "3840x2160@120", scale = 1.5, bitdepth = 10, cm = "srgb" }
@@ -47,8 +50,4 @@ if big_monitor_on then
 else
   hl.monitor({ output = big, disabled = true })
   hl.monitor({ output = main, mode = main_mode.mode, position = "0x0", scale = main_mode.scale, bitdepth = main_mode.bitdepth, cm = main_mode.cm })
-end
-
-for ws = 1, 10 do
-  hl.workspace_rule({ workspace = tostring(ws), monitor = (big_monitor_on and ws > 5) and big or main })
 end

@@ -34,14 +34,19 @@ o.bind("SUPER + L", "Focus on right window", hl.dsp.focus({ direction = "r" })) 
 
 -- Digits are bound by keycode (code:10 = 1 … code:19 = 0) so they work in any
 -- keyboard layout. SUPER + ALT + digit carries the window along (you follow it).
+-- Each monitor has workspaces 1-10 of its own (default/hypr/monitor-workspaces.lua):
+-- Hyprland ids run in blocks of ten per physical monitor, and o.workspaces maps a
+-- digit to the focused monitor's block, exactly like the stock binds. A raw
+-- hl.dsp.focus({ workspace = "3" }) would always mean block 0, i.e. whichever
+-- monitor owned it first.
 for workspace = 1, 10 do
   local key = "code:" .. tostring(workspace + 9)
-  o.bind("SUPER + " .. key, "Switch to workspace " .. workspace, hl.dsp.focus({ workspace = tostring(workspace) }))
-  o.bind("SUPER + ALT + " .. key, "Move window to workspace " .. workspace, hl.dsp.window.move({ workspace = tostring(workspace) })) -- was: SUPER + SHIFT + digit
+  o.bind("SUPER + " .. key, "Switch to workspace " .. workspace, o.workspaces.focus(workspace))
+  o.bind("SUPER + ALT + " .. key, "Move window to workspace " .. workspace, o.workspaces.move_window(workspace)) -- was: SUPER + SHIFT + digit
 end
 
-o.bind("SUPER + mouse_down", "Scroll active workspace forward", hl.dsp.focus({ workspace = "e+1" }))
-o.bind("SUPER + mouse_up", "Scroll active workspace backward", hl.dsp.focus({ workspace = "e-1" }))
+o.bind("SUPER + mouse_down", "Scroll active workspace forward", hl.dsp.focus({ workspace = "m+1" }))
+o.bind("SUPER + mouse_up", "Scroll active workspace backward", hl.dsp.focus({ workspace = "m-1" }))
 o.bind("SUPER + mouse:272", "Move window", hl.dsp.window.drag(), { mouse = true })
 o.bind("SUPER + mouse:273", "Resize window", hl.dsp.window.resize(), { mouse = true })
 

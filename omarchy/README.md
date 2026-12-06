@@ -24,9 +24,10 @@ Monitors are matched by EDID description (`desc:` in Hyprland, `description`
 prefix in the widget), never by connector name, so moving a cable to another
 port changes nothing. Main = ASUS PA279CDV (always on), big = AORUS FO48U.
 
-Workspaces: one monitor -> all on the main one. Big monitor on -> 1-5 stay on
-the main monitor (below, centered), 6-10 bound to the big one (on top); `on`
-also moves already-existing workspaces >= 6 there.
+Workspaces are Omarchy's per-monitor ones (`default/hypr/monitor-workspaces.lua`):
+every physical monitor has its own 1-10 (a block of ten Hyprland ids, assigned in
+`~/.local/state/omarchy/monitor-workspaces`), SUPER + digit acts on the focused
+monitor. Big monitor on -> it sits on top, the main one below, centered.
 
 Bar entry `{"id": "mr.big-monitor"}` sits in `bar.layout.right` before `omarchy.monitor`.
 Check: `omarchy plugin list | grep big-monitor` -> enabled.
