@@ -1,0 +1,14 @@
+# Machine-level shell overrides, layered on top of the active theme's
+# shell.toml (survives theme switches). Read live by omarchy-shell.
+# Note: `omarchy display text size` rewrites this file with mv and replaces
+# the stow symlink — re-run `stow -t ~ omarchy` after using it.
+
+[font]
+# Shell type scale root (stock 12). Bar text 12 -> 13 px; menus, popups and
+# notifications grow by the same ~8%.
+base-size = 13
+
+[bar]
+# Bar height at base-size 12 (stock 26); scales with base-size, so the
+# effective height is round(28 * 13/12) = 30 logical px (45 physical at 1.5x).
+size-horizontal = 28
