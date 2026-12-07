@@ -1,0 +1,6 @@
+[Unit]
+Description=Move the Omarchy bar top/bottom by date (OLED burn-in guard)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/omarchy-bar-shift

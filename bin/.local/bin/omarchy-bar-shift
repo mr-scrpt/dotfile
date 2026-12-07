@@ -1,0 +1,16 @@
+#!/bin/bash
+# OLED burn-in guard: moves the Omarchy bar between screen edges by date —
+# top on even days of the month, bottom on odd ones. Run daily at midnight
+# (and on boot/resume if missed) by omarchy-bar-shift.timer.
+# Only writes shell.json when the position actually has to change.
+
+set -euo pipefail
+
+# The timer can fire before the graphical session exported OMARCHY_PATH.
+. /usr/share/omarchy/default/bash/env-bootstrap
+
+day=$(date +%-d)
+if (( day % 2 == 0 )); then want=top; else want=bottom; fi
+
+current=$(omarchy bar position)
+[[ $current == "$want" ]] || omarchy bar position "$want"
