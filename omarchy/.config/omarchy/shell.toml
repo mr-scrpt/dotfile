@@ -4,11 +4,11 @@
 # the stow symlink — re-run `stow -t ~ omarchy` after using it.
 
 [font]
-# Shell type scale root (stock 12). Bar text 12 -> 13 px; menus, popups and
-# notifications grow by the same ~8%.
-base-size = 13
+# Shell type scale root (stock 12). Bar text 12 -> 14 px; menus, popups and
+# notifications grow by the same ~17%.
+base-size = 14
 
 [bar]
 # Bar height at base-size 12 (stock 26); scales with base-size, so the
-# effective height is round(28 * 13/12) = 30 logical px (45 physical at 1.5x).
+# effective height is round(28 * 14/12) = 33 logical px (~49 physical at 1.5x).
 size-horizontal = 28
