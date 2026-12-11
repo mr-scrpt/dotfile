@@ -17,6 +17,9 @@ window-padding-x = 14
 window-padding-y = 14
 confirm-close-surface=false
 resize-overlay = never
+# See-through background, text stays opaque: the live wallpaper shows behind.
+# Omarchy's own Glassy mode (Appearance > Windows) would set 0.65 + blur instead.
+background-opacity = 0.966
 gtk-toolbar-style = flat
 
 # Cursor styling
