@@ -116,7 +116,7 @@ o.bind("XF86PowerOff", "Power menu", "omarchy-menu toggle system", { locked = tr
 
 o.bind("SUPER + RETURN", "Screenshot", "omarchy-capture-screenshot")            -- was: PRINT
 o.bind("SUPER + BACKSPACE", "Activity", { tui = "btop" })                       -- was: SUPER + CTRL + T
-o.bind("SUPER + DELETE", "Disk usage", "omarchy-launch-tui dua i")
+o.bind("SUPER + DELETE", "Disk usage", { launch = "disktree", focus = "disktree" }) -- dua was replaced by disktree upstream (migration 1791345484)
 
 -------------------------------------------------------------------------------
 -- SUPER + SHIFT — launch
