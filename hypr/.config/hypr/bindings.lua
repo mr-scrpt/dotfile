@@ -159,6 +159,7 @@ o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ work
 o.bind("SUPER + ALT + R", "Cycle column width preset", hl.dsp.layout("colresize +conf"))
 o.bind("SUPER + ALT + E", "Expand column to free space", hl.dsp.layout("fit expand"))
 o.bind("SUPER + ALT + W", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle") -- was: SUPER + L
+o.bind("SUPER + ALT + D", "One or two windows per screen", require("hypr.columns").toggle)  -- scrolling only, see columns.lua
 
 -------------------------------------------------------------------------------
 -- SUPER + CTRL — system state. The keyboard rows map to screen areas:
