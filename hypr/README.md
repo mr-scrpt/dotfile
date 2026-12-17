@@ -55,7 +55,7 @@ PrintScreen есть только в слое, поэтому на PRINT нич�
 SUPER               h j k l  фокус           1–0  стол          F  клик (wl-kbptr)
                     S  ящик Omarchy          C V X  буфер       колесо  столы
 SUPER + палец       Esc  питание   Space  меню   Tab  приложения
-                    Enter  скриншот   Backspace  btop   Delete  dua
+                    Enter  скриншот   Backspace  btop   Delete  disktree
 SUPER + SHIFT       Enter терминал  B браузер  F файлы  T Telegram  H herdr
                     D docker  W Google Docs  S Station Files  R Station Torrent
                     A агенты  L локальная LLM
@@ -63,7 +63,7 @@ SUPER + SHIFT       Enter терминал  B браузер  F файлы  T Te
 SUPER + ALT         h j k l  двигать        1–0  унести на стол и перейти
                     Q закрыть  M fullscreen  T tiled fullscreen
                     F плавающее  P pop-out (поверх всех столов)  S в ящик
-                    R пресет ширины  E растянуть  W раскладка scrolling/dwindle
+                    W одно/два окна на экране  R пресет ширины  E растянуть
 SUPER + CTRL        ряды клавиатуры = зоны экрана:
   верхний ряд       бар:          Y агенты  U bluetooth  I сеть  O звук  P монитор
                                   Q календарь  W погода
