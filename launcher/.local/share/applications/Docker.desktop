@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Docker
+Exec=xdg-terminal-exec --app-id=TUI.tile -e omarchy-launch-docker-tui
+Terminal=false
+Type=Application
+Icon=docker
+StartupNotify=true
+# ours: hidden from the launcher/menu search (Docker is not used here); SUPER+SHIFT+D still opens it
+NoDisplay=true

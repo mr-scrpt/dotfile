@@ -34,7 +34,7 @@ falls back to the shared-directory rules.
 
     git clone --recurse-submodules git@github.com:mr-scrpt/dotfile.git ~/Hellkitchen/dotfile
     cd ~/Hellkitchen/dotfile
-    stow -t ~ hypr ghostty fish starship git omarchy bin systemd herdr hass proxmox ssh hermes pypr yazi signal webapps
+    stow -t ~ hypr ghostty fish starship git omarchy bin systemd herdr hass proxmox ssh hermes pypr yazi signal launcher
     stow -t ~ backgrounds   # private submodule; empty without access, skip then
     rm ~/.config/nvim/lua/config/keymaps.lua && stow --no-folding -t ~ nvim   # + extras line in nvim/README.md
     stow --no-folding -t ~ gsd
@@ -104,7 +104,7 @@ and the system's own files would land in the repo.
 | gsd     | shared | ~/.gsd/agent/                     | gsd-pi editor keys: Ctrl+Backspace / Ctrl+Delete delete a word (keybindings.json + an extension that hands it to the editor, gsd 1.22 bug); herdr restores a gsd pane as `gsd --session <file>` (extension herdr-resume.js); see gsd/README.md |
 | system  | shared | /etc/                             | mnt-station SMB automount, chromium password-manager policy       |
 | signal  | shared | ~/.local/share/applications/      | signal.desktop override: launches Signal with `LANGUAGE=en_US:ru_RU:uk_UA`, so spell check covers English, Russian and Ukrainian (Signal reads the languages from the locale list and has no setting for it; the UI stays English) |
-| webapps | shared | ~/.local/share/applications/, ~/.local/share/icons/ | web apps with a custom launch line: Work Docs (Google Docs in the work Google account; own Chromium data dir `~/.local/share/chromium-work`, so its login never mixes with the personal Google web apps in Chromium `Default`; found in the launcher by dock/docs/док/заметки). Plain web apps stay `omarchy webapp install` and are not stored here |
+| launcher | shared | ~/.local/share/applications/, ~/.local/share/icons/ | what the app search (SUPER+TAB, SUPER+SPACE) shows. Work Docs: Google Docs in the work Google account, own Chromium data dir `~/.local/share/chromium-work` so its login never mixes with the personal Google web apps in Chromium `Default`; found by dock/docs/док/заметки. Docker.desktop: Omarchy's own entry (`/usr/share/omarchy/default/applications/Docker.desktop`) + `NoDisplay=true`, hidden from search; SUPER+SHIFT+D still opens it. Omarchy has no launcher priority setting (results sort by match quality, then name), so hiding is the only lever. If an update changes the stock Docker entry, diff it against ours; a migration that `cp`s it lands in this repo (see `git diff`). Plain web apps stay `omarchy webapp install` and are not stored here |
 
 Not a stow package: `homeassistant/` is a **private git submodule**
 (`mr-scrpt/homeassistant`) — the Home Assistant config (packages, blueprints,
