@@ -40,6 +40,7 @@ falls back to the shared-directory rules.
     stow --no-folding -t ~ gsd
     sudo stow -t / system
     yay -S herdr-bin   # replaces Omarchy's herdr, see below
+    mkdir -p ~/.mozilla && yay -S bitwarden-bin   # replaces extra/bitwarden, see below
     pokefetch --build  # fish greeting sprites (Pokémon HOME renders -> ~/.cache/pokefetch, ~50 s); needs python-pillow
     sed -i 's/^-- omarchy_default_bindings = false/omarchy_default_bindings = false/' ~/.config/hypr/hyprland.lua
     herdr integration install claude && herdr integration install hermes
@@ -70,6 +71,19 @@ command). `herdr-bin` provides and conflicts with `herdr`, so Omarchy's
 through its AUR step (`yay -Sua`). To go back once Omarchy catches up:
 `sudo pacman -S omarchy/herdr`. After any herdr update, re-run the integration
 line above (`herdr integration status` shows "outdated").
+
+Bitwarden (password manager) also comes from the AUR: `bitwarden-bin` repacks
+upstream's signed `.deb`, while `extra/bitwarden` sat at 2026.3.1, a version
+Bitwarden support no longer accepts bug reports for. It provides and conflicts
+with `bitwarden`, so `omarchy update` keeps it current through `yay -Sua`; the
+way back is `sudo pacman -S extra/bitwarden`. `~/.mozilla` must exist before the
+app's first start: the app writes its browser bridge for Firefox-family browsers
+(`~/.mozilla/native-messaging-hosts/com.8bit.bitwarden.json`, which Zen reads)
+only when it finds that directory, and Zen itself keeps its profile in
+`~/.config/zen` (bitwarden/clients#24601). The polkit policy for "Unlock with
+system authentication" is not stored here: the app writes
+`/usr/share/polkit-1/actions/com.bitwarden.Bitwarden.policy` itself when that
+setting is turned on (polkitd cannot read a symlink into `/home` anyway).
 
 The `xdg-mime` line makes images open through `imv-dir` (shipped with imv):
 double-clicking one photo loads the whole folder, so ←/→ flip through it.
