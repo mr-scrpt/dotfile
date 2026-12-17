@@ -1,0 +1,12 @@
+[Desktop Entry]
+Version=1.0
+Name=Work Docs
+GenericName=Google Docs (work account)
+Comment=Google Docs notes in the work Google account (own Chromium data dir)
+Exec=omarchy-launch-webapp "https://docs.google.com/document/" --user-data-dir=/home/mr/.local/share/chromium-work --profile-directory=Work
+StartupWMClass=chrome-docs.google.com__document_-Work
+Keywords=dock;docs;doc;google;notes;work;док;доки;докс;документ;документы;заметки;работа;
+Terminal=false
+Type=Application
+Icon=work-docs
+StartupNotify=true
