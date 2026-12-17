@@ -155,12 +155,10 @@ o.bind("SUPER + ALT + F", "Toggle window floating/tiling", hl.dsp.window.float({
 o.bind("SUPER + ALT + P", "Pop window out (float & pin)", "omarchy-hyprland-window-pop")        -- was: SUPER + O
 o.bind("SUPER + ALT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:scratchpad", follow = false }))
 
--- Scrolling layout only (no dwindle/floating cycling): one window per screen or
--- two side by side, see split.lua. Width presets live in looknfeel.lua
--- (explicit_column_widths); R cycles them for an uneven pair.
-o.bind("SUPER + ALT + W", "One or two windows on screen", require("hypr.split").toggle) -- was: SUPER + L (layout cycle)
+-- Scrolling layout: width presets live in looknfeel.lua (explicit_column_widths).
 o.bind("SUPER + ALT + R", "Cycle column width preset", hl.dsp.layout("colresize +conf"))
 o.bind("SUPER + ALT + E", "Expand column to free space", hl.dsp.layout("fit expand"))
+o.bind("SUPER + ALT + W", "Toggle workspace layout", "omarchy-hyprland-workspace-layout-toggle") -- was: SUPER + L
 
 -------------------------------------------------------------------------------
 -- SUPER + CTRL — system state. The keyboard rows map to screen areas:
